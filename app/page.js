@@ -1,5 +1,5 @@
-import HelloIdeaClient from '../components/HelloIdeaClient';
+import PPPClient from '../components/PPPClient';
 
 export default function Page() {
-  return <HelloIdeaClient />;
+  return <PPPClient />;
 }

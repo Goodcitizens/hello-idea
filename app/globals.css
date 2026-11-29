@@ -1,10 +1,301 @@
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+:root {
+  --red: #ea4125;
+  --white: #ffffff;
+  --shadow: 8px;
+  --column: 820px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f5f0e7;
-  color: #171717;
+  min-height: 100%;
 }
-button, textarea, input { font: inherit; }
-textarea { line-height: 1.5; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--red);
+  background: var(--white);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  font-size: 15px;
+}
+
+.text-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--red);
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
+
+main,
+.sheet {
+  width: min(var(--column), calc(100% - 48px));
+  margin: 12px auto 48px;
+}
+
+main {
+  flex: 1;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+h2 span {
+  font-weight: 400;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+
+.block + .block,
+.split {
+  margin-top: 28px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.field {
+  position: relative;
+}
+
+.box {
+  border: 1px solid var(--red);
+  background: var(--white);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--red);
+  min-height: 132px;
+}
+
+.box-tall {
+  min-height: 210px;
+}
+
+textarea,
+.output {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px 18px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--red);
+  line-height: 1.45;
+}
+
+textarea {
+  min-height: 132px;
+}
+
+.box-tall .output {
+  min-height: 210px;
+}
+
+textarea::placeholder {
+  color: var(--red);
+  opacity: 1;
+}
+
+textarea:read-only {
+  cursor: default;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 14px;
+  margin-right: calc(var(--shadow) * -1);
+}
+
+.btn {
+  border: 1px solid var(--red);
+  padding: 5px 12px 6px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--white);
+  color: var(--red);
+}
+
+.btn.solid {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn:hover {
+  filter: brightness(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.notice {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin: 36px 0 32px;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+
+.notice i {
+  width: 4px;
+  background: var(--red);
+  flex: none;
+}
+
+.notice strong {
+  font-weight: 700;
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 14.5px;
+}
+
+.result {
+  margin-top: 22px;
+}
+
+.output {
+  white-space: pre-wrap;
+}
+
+.sheet {
+  flex: 1;
+  padding-top: 8vh;
+}
+
+.sheet p {
+  margin-top: 16px;
+  max-width: 68ch;
+}
+
+.sheet p.tight {
+  margin-top: 16px;
+}
+
+.sheet .lead {
+  margin-top: 0;
+}
+
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.sheet-top h2 {
+  margin: 0;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.close span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.book {
+  display: block;
+  width: 54px;
+  height: 32px;
+  margin: 18px 0 4px;
+  color: var(--red);
+}
+
+.text-link {
+  color: var(--red);
+}
+
+footer.bar {
+  margin-top: auto;
+}
+
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  main,
+  .sheet {
+    width: min(var(--column), calc(100% - 32px));
+  }
+
+  .bar {
+    padding: 18px 16px;
+  }
+
+  .sheet-top {
+    flex-direction: column-reverse;
+  }
+}
