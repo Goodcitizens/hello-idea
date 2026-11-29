@@ -1,26 +1,22 @@
-# hello-idea (Purpose Progress Perspective)
+# Purpose Progress Perspective
 
-Next.js app from [Goodcitizens/hello-idea](https://github.com/Goodcitizens/hello-idea).
+**Live app:** https://hello-idea.vercel.app  
 
-## Local
+Red-on-white PPP tool. Type an idea, press **Go**. No login, nothing saved.
+
+**GitHub:** https://github.com/Goodcitizens/hello-idea  
+
+Pushing to `main` updates the live site (Vercel).
+
+## Run on your computer (optional)
+
+Only if you want to change the code:
 
 ```bash
+git clone https://github.com/Goodcitizens/hello-idea.git
+cd hello-idea
 npm install
-```
-
-Add `.env.local` (copy from Vercel or use the same keys as production):
-
-```
-OPENAI_API_KEY=...
-OPENAI_MODEL=gpt-4.1-mini
-```
-
-```bash
 npm run dev
 ```
 
-Open http://localhost:3000
-
-## Deploy
-
-Connected to Vercel as **hello-idea** — push to `main` to deploy.
+Open http://localhost:3000. If **Go** says the API key is missing, add the same `OPENAI_API_KEY` you use on Vercel to a file called `.env.local` in the project folder.
