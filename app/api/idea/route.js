@@ -7,9 +7,9 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+function getClient() {
+  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
 
 export async function POST(request) {
   try {
@@ -18,6 +18,8 @@ export async function POST(request) {
     if (!process.env.OPENAI_API_KEY) {
       return jsonResponse({ error: 'Missing OPENAI_API_KEY in environment variables.' }, 500);
     }
+
+    const client = getClient();
 
     const finalChange = change || extra || '';
 
