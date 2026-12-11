@@ -188,8 +188,9 @@ a {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  font-family: var(--font);
-  font-weight: 500;
+  font-family: var(--font-heavy);
+  font-weight: 800;
+  font-synthesis: none;
   font-size: 16px;
   line-height: 1;
   letter-spacing: -0.02em;
