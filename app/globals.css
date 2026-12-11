@@ -334,12 +334,23 @@ button.text-link {
 .landing-screen {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   align-items: stretch;
   min-height: 0;
   padding: 1.5rem 0 2rem;
   width: 100%;
   text-align: left;
+}
+
+@supports not (justify-content: safe center) {
+  .landing-screen {
+    justify-content: flex-start;
+  }
+
+  .landing-screen .landing-block {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
 }
 
 .landing-block {
@@ -1372,7 +1383,7 @@ button.text-link {
   }
 
   .landing-screen {
-    justify-content: center;
+    justify-content: flex-start;
     padding-top: 8px;
     padding-bottom: 24px;
   }
