@@ -1,13 +1,14 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Purpose Progress Perspective',
-  description: 'Write it messy. Get clarity, purpose and progress.',
+  title: 'hello idea',
+  description: 'Write it messy. Get clarity, purpose and perspective.',
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }) {

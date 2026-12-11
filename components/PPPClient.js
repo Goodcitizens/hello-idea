@@ -1,258 +1,454 @@
 'use client';
 
-import { useState } from 'react';
-
-async function postJson(body) {
-  const response = await fetch('/api/idea', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+let i = "https://www.goodcitizens.com.au/";
+let l = "ppp-screen";
+function LoadingCircle() {
+  return <span className="loading-circle" aria-hidden="true" />;
+}
+function CopyIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><rect x="2" y="2" width="13" height="13" rx="2" ry="2" /></svg>;
+}
+function CopyButton(e) {
+  let {
+    text: n
+  } = e;
+  let [s, i] = useState(false);
+  async function l() {
+    let e = String(n ?? "").trim();
+    if (e) {
+      try {
+        await navigator.clipboard.writeText(e);
+        i(true);
+        window.setTimeout(() => i(false), 1500);
+      } catch (e) {}
+    }
+  }
+  let r = !!String(n ?? "").trim();
+  return <button type="button" className={`copy-btn${s ? " copied" : ""}`} onClick={l} disabled={!r} aria-label={s ? "Copied" : "Copy"}><span className="copy-btn-label">Copy</span><CopyIcon /></button>;
+}
+function MicIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3z" fill="currentColor" /><path d="M7 11v1a5 5 0 0 0 10 0v-1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /><path d="M12 17v3M9 20h6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
+}
+function NotebookIcon() {
+  return <svg className="book" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 79.48 36.26" aria-hidden="true"><path fill="currentColor" d="M79.41,32.42l-2.04-2.96c.11-.03.21-.1.26-.21.06-.14.04-.3-.06-.42l-1.96-2.29c.27.03.55.06.8.09.16.02.32-.06.4-.2s.06-.32-.04-.45l-4.71-5.91c.32-.03.64-.07.96-.09.16-.01.3-.12.35-.27.05-.15.01-.32-.11-.43-2.57-2.38-9.41-10.1-9.48-10.18-.07-.08-.16-.12-.27-.13-7.95-.73-20.3,9.48-23.36,16.03-.73-6.03-2.79-11.38-4.49-14.93-2.36-4.93-4.88-8.3-6.33-9.46-.17-.13-.41-.11-.55.05-.6.68-4.66,5.71-6.61,9.36-2.24-.84-4.27-1.21-6.02-1.05-.1,0-.2.06-.27.13-.07.08-6.91,7.8-9.48,10.18-.12.11-.16.27-.11.43.05.15.19.25.35.27.32.03.64.07.96.09l-4.71,5.91c-.1.13-.12.3-.04.45.08.14.24.22.4.2.25-.03.54-.06.8-.09l-1.96,2.29c-.1.12-.12.28-.06.42.05.11.15.18.26.21l-2.04,2.96c-.09.12-.09.29-.02.42s.21.21.36.21c.32,0,.65-.02.98-.03L.06,35.57c-.08.13-.07.29,0,.42.08.13.23.2.38.18,11.72-1.14,23.57-1.39,36.22-.75,1.09.55,2.17.83,3.25.83s2.14-.27,3.2-.82l35.57.45c.15,0,.27-.07.35-.2.07-.12.08-.27.01-.4l-1.23-2.29c.42.01.84.03,1.27.04.15,0,.29-.08.36-.21.07-.13.06-.29-.02-.42h0ZM75.54,25.72c-6.48-.68-17.43-1.05-27.34,2.25,6.61-4.25,14.27-6.87,22.91-7.82l4.43,5.56h0ZM49.25,15.83c5.13-4.08,10.36-6.34,14.04-6.09.84.95,6.05,6.8,8.79,9.5-.26.02-.52.06-.78.09-.05,0-.09,0-.14.02-10.04,1.08-18.8,4.38-26.14,9.84-.02.01-.03.02-.04.04-1.64,1.23-3.22,2.56-4.73,4.01l.08-5.52v-.89c.65-2.85,4.22-7.26,8.91-10.99h0ZM29.13,1.48c2.97,2.73,9.55,13.75,10.41,25.31l-.08,5.9c-5.4-9.79-10.12-18.23-17.23-20.94,1.25-3.17,5.66-8.77,6.9-10.27h0ZM16.4,9.74c1.57-.11,3.39.23,5.42.98-.19.4-.36.79-.48,1.13-.07.21.04.43.25.51,6.81,2.36,11.44,10.36,16.65,19.77-1.14-1.03-2.32-2.01-3.54-2.92-.01-.01-.03-.02-.04-.03-7.34-5.47-16.1-8.77-26.15-9.85-.04-.01-.09-.02-.13-.02-.26-.03-.52-.06-.78-.09,2.73-2.7,7.95-8.55,8.79-9.5h0ZM8.57,20.16c8.64.95,16.3,3.57,22.91,7.82-9.91-3.3-20.86-2.93-27.34-2.25l4.43-5.56h0ZM1.15,35.3l1.38-2.32c2.72-.1,5.44-.3,8.08-.51,8.78-.68,17.1-1.32,24.34,2.08-11.75-.52-22.85-.29-33.81.75h0ZM78.01,35.07l-33.5-.42c7.29-3.51,15.69-2.86,24.56-2.18,2.56.2,5.18.4,7.82.5l1.13,2.09h0ZM69.13,31.68c-9.56-.74-18.59-1.44-26.41,3.01-.05.03-.09.06-.12.11-1.87.92-3.71.89-5.64-.11-7.82-4.44-16.84-3.74-26.4-3-3,.23-6.1.47-9.18.54l1.88-2.73c2.57.04,5.22-.1,8.01-.25,9.34-.52,18.99-1.06,26.65,5.48.07.06.17.1.26.1.11,0,.23-.05.3-.14.14-.17.12-.42-.04-.57-7.91-6.75-17.73-6.2-27.22-5.67-2.77.16-5.41.3-7.95.26l1.96-2.29c7.19-.67,18.95-.83,28.94,3.41,1.89,1.41,3.69,2.96,5.38,4.65.02.02.04.03.06.04.02.01.03.02.05.03,0,0,.01,0,.02.01,0,0,0,0,0,0,.05.02.1.03.15.03h0c.05,0,.1,0,.15-.03,0,0,.02-.01.02-.02s.01,0,.02,0c.02,0,.03-.02.04-.04s.04-.02.05-.03c1.7-1.7,3.49-3.25,5.38-4.65,9.99-4.24,21.75-4.08,28.94-3.41l1.96,2.29c-2.54.04-5.18-.11-7.95-.26-9.49-.53-19.31-1.07-27.22,5.67-.17.14-.19.4-.04.57.08.09.19.14.3.14.09,0,.18-.03.26-.1,7.66-6.54,17.32-6,26.65-5.48,2.79.16,5.44.29,8.01.25l1.88,2.73c-3.07-.07-6.17-.31-9.18-.54h0Z" /></svg>;
+}
+function ScrollBox(e) {
+  let {
+    value: n,
+    onChange: s,
+    placeholder: i,
+    readOnly: l,
+    tall: r,
+    size: o,
+    loading: c,
+    inputRef: d,
+    onKeyDown: h
+  } = e;
+  let u = useRef(null);
+  let p = d || u;
+  let [x, m] = useState(false);
+  let [g, j] = useState(0);
+  function y(e) {
+    let n = e.clientHeight;
+    let s = e.scrollHeight - n;
+    let t = Math.max(0, n - 32 - 20);
+    let a = s > 0 ? 10 + Math.round(e.scrollTop / s * t) : 10;
+    return {
+      overflow: s,
+      height: 32,
+      travel: t,
+      top: a
+    };
+  }
+  function w() {
+    let e = p.current;
+    if (!e) {
+      return;
+    }
+    let {
+      overflow: n,
+      height: s,
+      top: t
+    } = y(e);
+    let a = n > 2;
+    m(a);
+    j(a ? t : 0);
+  }
+  useLayoutEffect(() => {
+    w();
   });
-  const text = await response.text();
-  if (text.trim().charAt(0) === '<') {
-    throw new Error('The helper didn’t answer. Try Go again.');
-  }
-  let data;
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch {
-    throw new Error('The helper didn’t answer. Try Go again.');
-  }
-  if (!response.ok) throw new Error(data.error || 'Something went wrong. Try again.');
-  return data;
+  let f = [function (e) {
+    let {
+      tall: n,
+      size: s
+    } = e;
+    if (n) {
+      return "scrollbox tall";
+    } else if (s === "compact") {
+      return "scrollbox compact";
+    } else if (s === "idea-expanded") {
+      return "scrollbox idea-expanded";
+    } else {
+      return "scrollbox";
+    }
+  }({
+    tall: r,
+    size: o
+  }), c ? "loading" : ""].filter(Boolean).join(" ");
+  return <div className={f}><textarea ref={p} className="scroll-input" value={n} readOnly={l} placeholder={i} onChange={s} onKeyDown={h} onScroll={w} />{x ? <Fragment><div className="scroll-thumb" style={{
+        top: g
+      }} onPointerDown={function (e) {
+        let n = p.current;
+        if (!n || !x) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        let s = e.clientY;
+        let t = n.scrollTop;
+        let {
+          overflow: a,
+          travel: i
+        } = y(n);
+        function l(e) {
+          n.scrollTop = t + (e.clientY - s) / Math.max(1, i) * a;
+          w();
+        }
+        window.addEventListener("pointermove", l);
+        window.addEventListener("pointerup", function e() {
+          window.removeEventListener("pointermove", l);
+          window.removeEventListener("pointerup", e);
+        });
+      }} role="scrollbar" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={g} /><svg className="scroll-arrows" style={{
+        top: g + 16
+      }} viewBox="0 0 16 30" aria-hidden="true"><path d="M3 12 L8 4 L13 12" /><path d="M3 18 L8 26 L13 18" /></svg></Fragment> : null}</div>;
 }
-
-function cleanPerspective(text) {
-  let value = String(text || '').replace(/\r\n/g, '\n').trim();
-  const divider = value.indexOf('\n---');
-  if (divider !== -1) value = value.slice(0, divider);
-  value = value.replace(/^Thanks for sharing where you're stuck\.\s*/i, '');
-  value = value.replace(/^New Ways to Look at This\s*/i, '');
-  return value.trim();
-}
-
-function ideaText(data, fallback) {
-  if (data?.idea && typeof data.idea === 'object' && data.idea.idea) return data.idea.idea;
-  if (typeof data?.idea === 'string') return data.idea;
-  return fallback;
-}
-
 export default function PPPClient() {
-  const [idea, setIdea] = useState('');
-  const [ideaLocked, setIdeaLocked] = useState(false);
-  const [purpose, setPurpose] = useState('');
-  const [progress, setProgress] = useState('');
-  const [note, setNote] = useState('');
-  const [perspective, setPerspective] = useState('');
-  const [ideaStatus, setIdeaStatus] = useState('');
-  const [perspectiveStatus, setPerspectiveStatus] = useState('');
-  const [showPerspective, setShowPerspective] = useState(false);
-  const [sheet, setSheet] = useState(null);
-  const [loadingIdea, setLoadingIdea] = useState(false);
-  const [loadingPerspective, setLoadingPerspective] = useState(false);
-
-  async function onIdeaGo() {
-    const text = idea.trim();
-    if (!text || loadingIdea) return;
-    setIdeaStatus('');
-    setLoadingIdea(true);
-    setPurpose('…');
-    setProgress('…');
+  let [e, n] = useState("password");
+  let [s, o] = useState(null);
+  let [p, x] = useState("");
+  let [m, g] = useState("");
+  let [j, y] = useState("");
+  let [w, f] = useState("");
+  let [b, v] = useState("");
+  let [k, N] = useState("");
+  let [S, C] = useState("");
+  let [E, T] = useState("");
+  let [P, M] = useState(false);
+  let [W, L] = useState(false);
+  let [O, I] = useState(false);
+  let [R, F] = useState("");
+  let [A, G] = useState(false);
+  let [B, D] = useState(false);
+  let Z = useRef(null);
+  let _ = useRef(null);
+  let [q, z] = useState(false);
+  let K = useRef(null);
+  let H = useRef(null);
+  function Y(e) {
+    n(e);
     try {
-      const data = await postJson({ mode: 'idea', idea: text, change: '' });
-      const clarified = ideaText(data, text);
-      setIdea(clarified);
-      setIdeaLocked(true);
-      setPurpose(data.purpose || '');
-      setProgress(data.progress || '');
-    } catch (error) {
-      setPurpose('');
-      setProgress('');
-      setIdeaStatus(error.message);
-    } finally {
-      setLoadingIdea(false);
-    }
+      sessionStorage.setItem(l, e);
+    } catch (e) {}
   }
-
-  async function onPerspectiveGo() {
-    const text = note.trim();
-    if (!text || loadingPerspective) return;
-    setPerspectiveStatus('');
-    setShowPerspective(true);
-    setPerspective('…');
-    setLoadingPerspective(true);
+  function X() {
+    var e;
+    if ((e = _.current) != null) {
+      e.stop();
+    }
+    _.current = null;
+    G(false);
+  }
+  async function J() {
+    X();
+    L(true);
+    F("");
     try {
-      const data = await postJson({
-        mode: 'perspective',
-        idea,
-        purpose,
-        stuck: text,
+      let e = await fetch("/api/idea", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          mode: "idea",
+          idea: j || w,
+          change: b
+        })
       });
-      setPerspective(cleanPerspective(data.output || ''));
-    } catch (error) {
-      setPerspective('');
-      setShowPerspective(false);
-      setPerspectiveStatus(error.message);
+      let n = await e.json();
+      if (!e.ok) {
+        throw Error((n == null ? undefined : n.error) || "Something went wrong");
+      }
+      let s = function (e) {
+        var n;
+        var s;
+        var t;
+        let a = (e == null ? undefined : e.yourIdea) || (e == null || (n = e.idea) == null ? undefined : n.idea) || (e == null ? undefined : e.idea) || "";
+        let i = (e == null || (s = e.idea) == null ? undefined : s.whoFor) || "";
+        let l = (e == null || (t = e.idea) == null ? undefined : t.different) || "";
+        let r = [];
+        if (a) {
+          r.push(`The idea
+${a}`);
+        }
+        if (i) {
+          r.push(`
+Who is it for?
+${i}`);
+        }
+        if (l) {
+          r.push(`
+What makes it different?
+${l}`);
+        }
+        return r.join("\n");
+      }(n);
+      let t = (n == null ? undefined : n.yourPurpose) || (n == null ? undefined : n.purpose) || "";
+      let a = function (e) {
+        let n = "24:1 means this: what is one thing you can do today that 24 hours from now your future self will thank you for?";
+        let s = String((e == null ? undefined : e.progress) || "").split("\n").map(e => e.trim()).filter(Boolean).join("\n\n");
+        if (s) {
+          return `${n}
+
+${s}`;
+        } else {
+          return n;
+        }
+      }(n);
+      f(s || j || "");
+      N(t);
+      C(a);
+      M(true);
+      D(true);
+    } catch (e) {
+      F(e.message || "Something went wrong");
     } finally {
-      setLoadingPerspective(false);
+      L(false);
     }
   }
-
-  async function copyText(value) {
-    const v = String(value || '').trim();
-    if (!v) return;
+  async function U() {
+    I(true);
+    F("");
     try {
-      await navigator.clipboard.writeText(v);
-    } catch {
-      /* ignore */
+      let e = await fetch("/api/idea", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          mode: "perspective",
+          idea: w || j,
+          purpose: k,
+          stuck: E
+        })
+      });
+      let n = await e.json();
+      if (!e.ok) {
+        throw Error((n == null ? undefined : n.error) || "Something went wrong");
+      }
+      T(String((n == null ? undefined : n.perspective) || (n == null ? undefined : n.output) || "").replace(/\.\s+/g, ".\n\n").replace(/\n{3,}/g, "\n\n").trim());
+    } catch (e) {
+      F(e.message || "Something went wrong");
+    } finally {
+      I(false);
     }
   }
-
-  return (
-    <>
-      <header className="bar">
-        <button type="button" className="text-btn" onClick={() => setSheet('what')}>What?</button>
-        <button type="button" className="text-btn" onClick={() => setSheet('who')}>Who?</button>
-      </header>
-
-      {sheet ? null : (
-        <main id="tool">
-          <section className="block">
-            <h2>Your idea</h2>
-            <div className="field">
-              <div className="box">
-                <textarea
-                  rows={4}
-                  value={idea}
-                  readOnly={ideaLocked}
-                  placeholder="Type your idea. Messy is fine. Hit ‘Go’. You can make changes anytime by clicking ‘Edit’."
-                  onChange={(e) => setIdea(e.target.value)}
-                />
-              </div>
-              <div className="actions">
-                {idea.trim() ? (
-                  <button type="button" className="btn ghost" onClick={() => copyText(idea)}>Copy</button>
-                ) : null}
-                <button
-                  type="button"
-                  className="btn ghost"
-                  onClick={() => {
-                    setIdeaLocked(false);
-                  }}
-                >
-                  Edit
-                </button>
-                <button type="button" className="btn solid" disabled={loadingIdea} onClick={onIdeaGo}>
-                  {loadingIdea ? '…' : 'Go'}
-                </button>
-              </div>
-            </div>
-            {ideaStatus ? <p className="status">{ideaStatus}</p> : null}
-          </section>
-
-          <div className="split">
-            <section className="block">
-              <h2>Purpose <span>(Why you’re doing it)</span></h2>
-              <div className="field">
-                <div className="box box-tall">
-                  <div className="output">{purpose}</div>
-                </div>
-                {purpose && purpose !== '…' ? (
-                  <div className="actions">
-                    <button type="button" className="btn ghost" onClick={() => copyText(purpose)}>Copy</button>
-                  </div>
-                ) : null}
-              </div>
-            </section>
-            <section className="block">
-              <h2>Progress <span>(Every small step counts)</span></h2>
-              <div className="field">
-                <div className="box box-tall">
-                  <div className="output">{progress}</div>
-                </div>
-                {progress && progress !== '…' ? (
-                  <div className="actions">
-                    <button type="button" className="btn ghost" onClick={() => copyText(progress)}>Copy</button>
-                  </div>
-                ) : null}
-              </div>
-            </section>
-          </div>
-
-          <p className="notice">
-            <i aria-hidden="true" />
-            <span>
-              <strong>Nothing is saved.</strong> Close or refresh this page and your words are gone. Copy them into an email or file, or write them in your notebook. <strong>Stuck?</strong> Use the Perspective box below. Write it down or copy it now.
-            </span>
-            <i aria-hidden="true" />
-          </p>
-
-          <section className="block">
-            <h2>Perspective <span>(See your problem with fresh eyes)</span></h2>
-            <div className="field">
-              <div className="box">
-                <textarea
-                  rows={5}
-                  value={note}
-                  placeholder="Stuck? Copy and paste the words from your Idea and Purpose boxes here, then describe your problem. We’ll help you see it with fresh eyes."
-                  onChange={(e) => setNote(e.target.value)}
-                />
-              </div>
-              <div className="actions">
-                <button type="button" className="btn solid" disabled={loadingPerspective} onClick={onPerspectiveGo}>
-                  {loadingPerspective ? '…' : 'Go'}
-                </button>
-              </div>
-            </div>
-            {perspectiveStatus ? <p className="status">{perspectiveStatus}</p> : null}
-            {showPerspective && perspective ? (
-              <div className="result">
-                <div className="output">{perspective}</div>
-                <div className="actions">
-                  <button type="button" className="btn ghost" onClick={() => copyText(perspective)}>Copy</button>
-                </div>
-              </div>
-            ) : null}
-          </section>
-        </main>
-      )}
-
-      {sheet === 'what' ? (
-        <article className="sheet">
-          <div className="sheet-top">
-            <h2>What is the PPP formula?</h2>
-            <button type="button" className="close" onClick={() => setSheet(null)}>Close <span>X</span></button>
-          </div>
-          <p>A simple way to turn ideas into reality, learn from failure and keep moving forward.</p>
-          <p className="tight">Purpose: Why does your idea matter?<br />Progress: What’s your next small step?<br />Perspective: Stuck? What are you not seeing?</p>
-          <p>Repeat. Every small step forward is a win.</p>
-        </article>
-      ) : null}
-
-      {sheet === 'who' ? (
-        <article className="sheet">
-          <div className="sheet-top">
-            <p className="lead">Hi, I’m Nik, founder of Good Citizens.</p>
-            <button type="button" className="close" onClick={() => setSheet(null)}>Close <span>X</span></button>
-          </div>
-          <p>We built this tool to help you put our formula into practice and get your own ideas off the ground.</p>
-        </article>
-      ) : null}
-
-      {sheet === 'legal' ? (
-        <article className="sheet">
-          <div className="sheet-top">
-            <p className="lead">The boring but important legal bit.</p>
-            <button type="button" className="close" onClick={() => setSheet(null)}>Close <span>X</span></button>
-          </div>
-          <p>Your ideas are yours. We don’t save them. Refresh or close this window and your words disappear.</p>
-        </article>
-      ) : null}
-
-      <footer className="bar">
-        <span>© 2026. Good Citizens</span>
-        <button type="button" className="text-btn" onClick={() => setSheet('legal')}>Boring but important legal</button>
-      </footer>
-    </>
-  );
+  async function V(e) {
+    e.preventDefault();
+    g("");
+    try {
+      let e = await fetch("/api/auth", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          password: p.trim()
+        })
+      });
+      let n = await e.json();
+      if (e.ok && n.ok) {
+        Y("tool");
+        return;
+      }
+      if (e.status === 503) {
+        g("Sign-in is temporarily unavailable. Please try again shortly.");
+        return;
+      }
+    } catch (e) {
+      g("Something went wrong. Please try again.");
+      return;
+    }
+    g("That's not quite right. Please check your notebook password and try again.");
+  }
+  useEffect(() => {
+    let e = function () {
+      try {
+        let e = sessionStorage.getItem(l);
+        if (e === "password" || e === "tool") {
+          return e;
+        }
+      } catch (e) {}
+      return null;
+    }();
+    if (e) {
+      n(e);
+    }
+  }, []);
+  useEffect(() => {
+    z(false);
+  }, [e, s]);
+  useEffect(() => {
+    if (q) {
+      document.addEventListener("keydown", e);
+      return () => document.removeEventListener("keydown", e);
+    }
+    function e(e) {
+      if (e.key === "Escape") {
+        z(false);
+      }
+    }
+  }, [q]);
+  useEffect(() => () => X(), []);
+  let Q = W || O;
+  return <div className={`shell${Q ? " idea-loading-page" : ""}`}><header className="bar site-header"><div className={`nav-burger${q ? " is-open" : ""}`} ref={K}><button type="button" className="burger-btn" aria-label={q ? "Close menu" : "Menu"} aria-expanded={q} aria-haspopup="true" onClick={() => z(e => !e)}><span className="burger-icon" aria-hidden="true"><span /><span /><span /></span></button>{q ? <div className="nav-overlay" role="presentation" onClick={() => z(false)}><nav className="nav-menu" aria-label="Site" onClick={e => e.stopPropagation()}><ul>{[{
+                key: "what",
+                label: "What?"
+              }, {
+                key: "who",
+                label: "Who?"
+              }, {
+                key: "legal",
+                label: "House rules"
+              }].map(e => <li key={e.key}><button type="button" className="nav-menu-item" onClick={() => {
+                  var n;
+                  n = e.key;
+                  z(false);
+                  o(n);
+                  return;
+                }}>{e.label}</button></li>)}<li><button type="button" className="close nav-menu-close" aria-label="Close menu" onClick={() => z(false)}>Close <span aria-hidden="true">X</span></button></li></ul></nav></div> : null}</div></header>{s === "what" ? <article className="sheet sheet-what"><div className="sheet-top"><button type="button" className="close" aria-label="Close" onClick={() => o(null)}>Close <span aria-hidden="true">X</span></button></div><h2 className="landing-headline"><span className="landing-headline-line">Everyone has ideas.</span><span className="landing-headline-line landing-headline-line-mid">Not Everyone knows what</span><span className="landing-headline-line">to do with them.</span></h2><p>Our notebook and AI Idea Helper are designed to help you turn ideas into something real.</p><p>Old-school scribbling with a little digital help.</p><p>Use your notebook to think, sketch, question and explore. When you have an idea worth pursuing, bring it here.</p><h3><strong>Three Ps. One simple formula.</strong></h3><p>Type in your idea and, in seconds, get:</p><div className="ppp-points"><p><strong>Purpose</strong>: Your idea clearly worded, why it matters and who it’s for.</p><p><strong>Progress</strong>: Five simple, practical steps you can take straight away.</p><p><strong>Perspective</strong>: Stuck? Get fresh ways of thinking to help you solve problems.</p></div><p>Take this thinking back to your notebook and get to work.</p><p>Repeat. Every small step forward is a win.</p><h3><strong>Born from 2,503 failed attempts.</strong></h3><p>We developed this formula while building Good Citizens Eyewear with two young kids.</p><p>Our thinking has been shared on two <span className="tedx-heavy">TED</span>x stages, with over 100 organisations including Google and Tesla, and now forms part of school and higher education curricula.</p><p><strong>Now it’s yours to use.</strong></p><p>Keep writing. Keep exploring. Keep building.</p><button type="button" className="btn solid sheet-cta" onClick={function () {
+        o(null);
+        if (e !== "tool") {
+          Y("password");
+          requestAnimationFrame(() => {
+            var e;
+            if ((e = H.current) == null) {
+              return undefined;
+            } else {
+              return e.focus({
+                preventScroll: true
+              });
+            }
+          });
+        }
+      }}>Let’s get started</button><NotebookIcon /><a className="text-link" href={i} target="_blank" rel="noopener noreferrer">Buy the notebook here</a></article> : null}{s === "who" ? <article className="sheet"><div className="sheet-top"><button type="button" className="close" aria-label="Close" onClick={() => o(null)}>Close <span aria-hidden="true">X</span></button><p className="lead">I’m Nik Robinson, a dad and founder of Good Citizens Eyewear. I failed most subjects at school, live and work in Sydney, Australia, and am madly passionate about helping people with ideas.</p></div><p>With no prior experience, my two young kids and I <strong>failed 2,503 times</strong> trying to turn a discarded plastic bottle into eyewear.</p><p>I know first-hand what happens when an idea gets out of control in the best possible way.</p><p>I also know how much it takes to keep going when everything seems to be failing.</p><p>Our little idea has put us in situations that have been <strong>equally terrifying and exciting</strong>.</p><p>A <strong>window at Selfridges in London</strong> next to Prada, letters from a rather lovely man called <strong>Sir David Attenborough</strong>, a rock star wearing our shades on stage <strong>(thanks, Robbie Williams)</strong>, meetings with world leaders, <strong>Forbes</strong> in the US and the odd bit of front-page news.</p><p>I’ve stood on the <span className="tedx-heavy">TED</span>x stage twice (forgot my lines both times) and somehow ended up sharing our thinking with teams at Tesla, Google and over 100 other companies.</p><p>Ironically, that thinking is now part of school and higher education curricula.</p><p>But the best bit? An army of Good Citizens around the world proudly wearing our glasses.</p><p>I’m fascinated by what ordinary people can achieve when they refuse to give up on an idea.</p><p>That’s why we built this site and its accompanying notebook. <strong>To help you with yours.</strong></p><p><a className="text-link" href="https://www.nikrobinsonspeaking.com/" target="_blank" rel="noopener noreferrer">Book Nik & Harry to speak</a></p></article> : null}{s === "legal" ? <article className="sheet"><div className="sheet-top"><button type="button" className="close" aria-label="Close" onClick={() => o(null)}>Close <span aria-hidden="true">X</span></button><p className="lead">What idea?</p></div><p>Your ideas are yours.</p><p>We don’t see them or save them. Refresh or close this page and your words disappear.</p><p>We’re not here to judge whether your idea is a goodie or a baddie. We’re simply here to help you think.</p><p>What you do with your idea is up to you, and so is the responsibility for what happens next.</p><p>This is your journey.</p></article> : null}{s ? null : e === "password" ? <main className="stage landing-screen"><div className="landing-block"><div className="landing-hero"><h1 className="landing-headline"><span className="landing-headline-line">Everyone has ideas.</span><span className="landing-headline-line landing-headline-line-mid">Not Everyone knows what</span><span className="landing-headline-line">to do with them.</span></h1><p className="landing-intro landing-copy"><span className="landing-intro-line">Get clarity on your idea and five simple steps to move</span><span className="landing-intro-line">it forward. All in seconds. <button type="button" className="text-link" onClick={() => o("what")}>Learn more</button></span></p></div><form className="landing-form" onSubmit={V}><div className="landing-pass-row"><input ref={H} type="password" className="landing-pass-input" value={p} placeholder="Enter password" autoComplete="current-password" autoFocus={true} onChange={e => x(e.target.value)} /><button type="submit" className="btn solid landing-submit">Go</button></div><p className="hint landing-hint landing-copy"><span className="landing-hint-label">Password hint:</span><span className="landing-hint-detail"> Page 159 of your notebook. The first word of <br className="landing-hint-br" aria-hidden="true" />the quote starts with the letter F.</span></p>{m ? <p className="password-error">{m}</p> : null}<div className="landing-notebook-wrap"><NotebookIcon /><p className="landing-notebook landing-copy">Don’t have the notebook? <a className="text-link" href={i} target="_blank" rel="noopener noreferrer">Get one here.</a></p></div></form></div></main> : <main className="stage tool"><section className="block"><div className="section-heading"><h2>Your idea</h2><CopyButton text={w || j} /></div><div className="field"><ScrollBox inputRef={Z} size={B ? "idea-expanded" : "compact"} loading={W} value={w || j} readOnly={P} placeholder="Type or click the microphone to describe your idea. Keep it simple." onChange={e => {
+            let n = e.target.value;
+            y(n);
+            f(n);
+          }} onKeyDown={e => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              J();
+            }
+          }} /><div className="actions left"><button type="button" className="btn" onClick={function () {
+              X();
+              y("");
+              f("");
+              v("");
+              N("");
+              C("");
+              T("");
+              M(false);
+              L(false);
+              I(false);
+              D(false);
+              F("");
+              o(null);
+              Y("tool");
+              requestAnimationFrame(() => {
+                var e;
+                if ((e = Z.current) != null) {
+                  e.focus({
+                    preventScroll: true
+                  });
+                }
+              });
+            }}>Clear</button><button type="button" className="btn" onClick={() => {
+              M(false);
+              requestAnimationFrame(() => {
+                var e;
+                if ((e = Z.current) == null) {
+                  return undefined;
+                } else {
+                  return e.focus({
+                    preventScroll: true
+                  });
+                }
+              });
+            }}>Edit</button><button type="button" className="btn solid" disabled={W} onClick={J}>Go</button><button type="button" className={A ? "btn btn-icon listening" : "btn btn-icon"} onClick={function () {
+              if (A) {
+                X();
+                return;
+              }
+              let e = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+              if (!e) {
+                F("Voice typing isn’t supported in this browser. Try Chrome or Safari.");
+                return;
+              }
+              F("");
+              M(false);
+              let n = new e();
+              n.lang = "en-AU";
+              n.continuous = true;
+              n.interimResults = false;
+              n.onresult = e => {
+                let n = "";
+                for (let s = e.resultIndex; s < e.results.length; s += 1) {
+                  if (e.results[s].isFinal) {
+                    n += e.results[s][0].transcript;
+                  }
+                }
+                (function (e) {
+                  var n;
+                  let s = String(e).trim();
+                  if (!s) {
+                    return;
+                  }
+                  M(false);
+                  let t = String(((n = Z.current) == null ? undefined : n.value) || "").trim();
+                  let a = t ? `${t} ${s}` : s;
+                  y(a);
+                  f(a);
+                  requestAnimationFrame(() => {
+                    var e;
+                    if ((e = Z.current) == null) {
+                      return undefined;
+                    } else {
+                      return e.focus({
+                        preventScroll: true
+                      });
+                    }
+                  });
+                })(n);
+              };
+              n.onerror = e => {
+                if (e.error !== "aborted" && e.error !== "no-speech") {
+                  F(e.error === "not-allowed" ? "Microphone access was blocked. Allow the mic in your browser settings." : "Voice typing failed. Try again.");
+                  X();
+                }
+              };
+              n.onend = () => {
+                _.current = null;
+                G(false);
+              };
+              try {
+                n.start();
+                _.current = n;
+                G(true);
+              } catch (e) {
+                F("Couldn’t start the microphone. Try again.");
+                X();
+              }
+            }} disabled={W} aria-label={A ? "Stop voice typing" : "Record idea by voice"} aria-pressed={A}><MicIcon /></button>{W ? <div className="idea-loading" role="status" aria-live="polite"><LoadingCircle /><span className="loading-label">Thinking</span></div> : null}</div></div></section>{R ? <p className="status">{R}</p> : null}{B ? <Fragment><div className="split"><section className="pair"><div className="section-heading"><h2>Purpose<span>(Why you’re doing it)</span></h2><CopyButton text={k} /></div><ScrollBox tall={true} readOnly={true} value={k} /></section><section className="pair"><h2>Progress<span>(Every small step counts)</span></h2><ScrollBox tall={true} readOnly={true} value={S} /></section></div><p className="banner">Nothing is saved. Before closing or refreshing, copy your words or write them in your notebook.</p><section className="block"><h2>Perspective<span>(See your problem with fresh eyes)</span></h2><div className="field"><ScrollBox value={E} placeholder="Stuck? Copy and paste the words from your Idea and Purpose boxes here, then describe your problem. We’ll help you see it with fresh eyes." onChange={e => T(e.target.value)} /><div className="actions"><button type="button" className="btn solid" disabled={O} onClick={U}>{O ? "…" : "Go"}</button></div></div></section></Fragment> : null}</main>}<footer className="bar site-footer"><div className="footer-copy"><p>For ideas that didn’t exist yesterday. Good Citizens © 2026</p></div></footer></div>;
 }
