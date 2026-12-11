@@ -1326,20 +1326,26 @@ button.text-link {
 
 @media (max-width: 720px) {
   :root {
-    --site-header-height: 54px;
-    --site-footer-height: 48px;
+    /* Match real header/footer so content is not clipped underneath */
+    --site-header-height: 88px;
+    --site-footer-height: 64px;
     --page-gutter: 24px;
     --content-inset: 24px;
-    --headline-display: clamp(36px, 9.5vw, 42px);
-    --headline-sheet: clamp(32px, 8vw, 40px);
+    /* Smaller display type so the headline stays on 3 lines */
+    --headline-display: clamp(28px, 7.8vw, 32px);
+    --headline-sheet: clamp(28px, 7vw, 34px);
     --column: 100%;
     --column-landing: 100%;
     --column-tool: 100%;
   }
 
   .bar {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+
+  .site-header {
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
   }
 
   .site-wordmark {
@@ -1348,6 +1354,12 @@ button.text-link {
 
   .site-footer {
     align-items: flex-end;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-tagline,
+  .footer-credit {
+    white-space: normal;
   }
 
   .split {
@@ -1359,10 +1371,16 @@ button.text-link {
     padding: var(--space-2) var(--space-3);
   }
 
+  .landing-screen {
+    justify-content: center;
+    padding-top: 8px;
+    padding-bottom: 24px;
+  }
+
   .landing-block {
     max-width: none;
     margin-inline: 0;
-    padding-bottom: var(--space-4);
+    padding-bottom: 16px;
   }
 
   .landing-hero {
@@ -1370,7 +1388,12 @@ button.text-link {
   }
 
   .landing-form {
-    margin-top: clamp(36px, 10vh, 64px);
+    margin-top: 28px;
+  }
+
+  .landing-start {
+    margin-bottom: 10px;
+    font-size: 16px;
   }
 
   .landing-form .landing-hint {
@@ -1382,19 +1405,34 @@ button.text-link {
   }
 
   .landing-headline {
-    line-height: 1.08;
+    font-size: var(--headline-display);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .landing-headline-line {
+    line-height: 1.1;
+  }
+
+  /* Keep the three intentional line breaks; avoid a 4th wrap */
+  .landing-headline-line:first-child,
+  .landing-headline-line-mid,
+  .landing-headline-line:nth-child(3) {
+    white-space: nowrap;
   }
 
   .landing-intro {
-    margin-top: var(--space-3);
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.4;
   }
 
   .landing-intro-line {
     white-space: normal;
   }
 
-  .landing-headline-line-mid {
-    white-space: normal;
+  .landing-notebook-wrap {
+    margin-top: 18px;
   }
 
   .landing-pass-input {
@@ -1412,15 +1450,16 @@ button.text-link {
     padding-bottom: calc(var(--space-6) + 12px);
   }
 
-  .landing-headline-line:first-child {
-    white-space: normal;
-  }
-
   .nav-menu ul {
     gap: 16px;
   }
 }
 
+@media (max-width: 380px) {
+  :root {
+    --headline-display: clamp(26px, 7vw, 30px);
+  }
+}
 
 @media (max-width: 360px) {
   :root {
@@ -1433,18 +1472,24 @@ button.text-link {
   :root {
     --page-gutter: 20px;
     --content-inset: 20px;
-    --headline-display: clamp(34px, 9vw, 38px);
+    --headline-display: 24px;
+  }
+
+  .landing-headline-line:first-child,
+  .landing-headline-line-mid,
+  .landing-headline-line:nth-child(3) {
+    white-space: normal;
   }
 }
 
 @media (max-height: 700px) {
   .landing-screen {
     justify-content: flex-start;
-    padding-top: 1rem;
-    padding-bottom: 1.5rem;
+    padding-top: 8px;
+    padding-bottom: 20px;
   }
 
   .landing-form {
-    margin-top: clamp(28px, 8vh, 72px);
+    margin-top: 24px;
   }
 }
