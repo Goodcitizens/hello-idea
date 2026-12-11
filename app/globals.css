@@ -43,8 +43,7 @@
 
   /* Shared horizontal rail — every page content starts here */
   --content-inset: 11%;
-  --chrome-inset: 65px;
-  --page-gutter: var(--chrome-inset);
+  --page-gutter: 28px;
   --pad-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --pad-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
   --pad-content-left: max(var(--content-inset), env(safe-area-inset-left, 0px));
@@ -75,8 +74,8 @@
   --space-5: 36px;
   --space-6: 48px;
 
-  --site-header-height: calc(var(--chrome-inset) + 44px + 12px);
-  --site-footer-height: calc(var(--chrome-inset) + 20px + 8px);
+  --site-header-height: 62px;
+  --site-footer-height: 52px;
 }
 
 * {
@@ -151,8 +150,8 @@ a {
   box-sizing: border-box;
   justify-content: space-between;
   align-items: center;
-  padding-top: var(--chrome-inset);
-  padding-bottom: 12px;
+  padding-top: 22px;
+  padding-bottom: 22px;
   padding-left: var(--pad-left);
   padding-right: var(--pad-right);
   font-size: 15px;
@@ -166,19 +165,8 @@ a {
   z-index: 40;
   justify-content: space-between;
   align-items: center;
-  padding-top: calc(var(--chrome-inset) + env(safe-area-inset-top, 0px));
-  padding-bottom: 12px;
-  padding-left: var(--pad-left);
-  padding-right: var(--pad-right);
+  padding-top: env(safe-area-inset-top, 0);
   background: var(--page-bg);
-}
-
-.site-header.bar {
-  /* avoid double chrome padding from .bar */
-  padding-top: calc(var(--chrome-inset) + env(safe-area-inset-top, 0px));
-  padding-bottom: 12px;
-  padding-left: var(--pad-left);
-  padding-right: var(--pad-right);
 }
 
 .site-footer {
@@ -192,17 +180,7 @@ a {
   align-items: flex-end;
   gap: var(--space-3);
   background: var(--page-bg);
-  padding-top: 8px;
-  padding-bottom: calc(var(--chrome-inset) + env(safe-area-inset-bottom, 0px));
-  padding-left: var(--pad-left);
-  padding-right: var(--pad-right);
-}
-
-.site-footer.bar {
-  padding-top: 8px;
-  padding-bottom: calc(var(--chrome-inset) + env(safe-area-inset-bottom, 0px));
-  padding-left: var(--pad-left);
-  padding-right: var(--pad-right);
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
 .site-wordmark {
@@ -1348,7 +1326,9 @@ button.text-link {
 
 @media (max-width: 720px) {
   :root {
-    --chrome-inset: 65px;
+    --site-header-height: 54px;
+    --site-footer-height: 48px;
+    --page-gutter: 24px;
     --content-inset: 24px;
     --headline-display: clamp(36px, 9.5vw, 42px);
     --headline-sheet: clamp(32px, 8vw, 40px);
@@ -1357,9 +1337,9 @@ button.text-link {
     --column-tool: 100%;
   }
 
-  .footer-tagline,
-  .footer-credit {
-    white-space: normal;
+  .bar {
+    padding-top: 18px;
+    padding-bottom: 18px;
   }
 
   .site-wordmark {
@@ -1444,12 +1424,14 @@ button.text-link {
 
 @media (max-width: 360px) {
   :root {
+    --page-gutter: 24px;
     --content-inset: 24px;
   }
 }
 
 @media (max-width: 320px) {
   :root {
+    --page-gutter: 20px;
     --content-inset: 20px;
     --headline-display: clamp(34px, 9vw, 38px);
   }
