@@ -29,7 +29,7 @@ export async function GET(request) {
     return json({
       ok: true,
       configured: false,
-      error: 'DATABASE_URL is not set. Add a Neon database in Vercel.',
+      error: 'Database is not connected. Add Neon in Vercel Storage, then redeploy.',
     });
   }
 

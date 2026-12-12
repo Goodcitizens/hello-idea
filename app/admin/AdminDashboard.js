@@ -193,7 +193,7 @@ export default function AdminDashboard({ initiallyAuthed }) {
       {loadError ? <p className="admin-error">{loadError}</p> : null}
       {stats && stats.configured === false ? (
         <p className="admin-note">
-          Connect a Neon database in Vercel and set <code>DATABASE_URL</code> to start collecting
+          Connect a Neon database in Vercel Storage (free), then redeploy to start collecting
           stats. Tracking begins from that moment — no historical data exists yet.
         </p>
       ) : null}

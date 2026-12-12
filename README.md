@@ -25,7 +25,7 @@ Hidden dashboard: `/admin` (not linked from the public site).
 | `SITE_PASSWORD` / `NOTEBOOK_PASSWORD` | Existing notebook password (unchanged) |
 | `ADMIN_PASSWORD` | Admin dashboard password — set to `Luna` (or anything you prefer). Change anytime in Vercel. |
 | `OPENAI_API_KEY` | Existing AI key |
-| `DATABASE_URL` | From Neon (needed for stats; login works with only `ADMIN_PASSWORD`) |
+| `DATABASE_URL` or `NEON_POSTGRES_URL` | From Neon (needed for stats; login works with only `ADMIN_PASSWORD`) |
 
 Optional: `ADMIN_SESSION_SECRET` (long random string). If omitted, a secret is derived from `ADMIN_PASSWORD`.
 
