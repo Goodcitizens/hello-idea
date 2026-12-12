@@ -43,7 +43,7 @@
 
   /* Shared horizontal rail — every page content starts here */
   --content-inset: 11%;
-  --page-gutter: 50px;
+  --page-gutter: 28px;
   --pad-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --pad-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
   --pad-content-left: max(var(--content-inset), env(safe-area-inset-left, 0px));
@@ -74,8 +74,8 @@
   --space-5: 36px;
   --space-6: 48px;
 
-  --site-header-height: 110px;
-  --site-footer-height: 70px;
+  --site-header-height: 62px;
+  --site-footer-height: 52px;
 }
 
 * {
@@ -150,8 +150,8 @@ a {
   box-sizing: border-box;
   justify-content: space-between;
   align-items: center;
-  padding-top: 50px;
-  padding-bottom: 16px;
+  padding-top: 22px;
+  padding-bottom: 22px;
   padding-left: var(--pad-left);
   padding-right: var(--pad-right);
   font-size: 15px;
@@ -164,17 +164,9 @@ a {
   right: 0;
   z-index: 40;
   justify-content: space-between;
-  align-items: flex-start;
-  padding-top: calc(50px + env(safe-area-inset-top, 0px));
-  padding-bottom: 16px;
+  align-items: center;
+  padding-top: env(safe-area-inset-top, 0);
   background: var(--page-bg);
-}
-
-.site-header.bar {
-  /* One 50px top inset — avoid stacking .bar + .site-header padding */
-  padding-top: calc(50px + env(safe-area-inset-top, 0px));
-  padding-bottom: 16px;
-  align-items: flex-start;
 }
 
 .site-footer {
@@ -1343,6 +1335,22 @@ button.text-link {
   }
 }
 
+
+/* Desktop chrome spacing only — do not alter content rail / typography */
+@media (min-width: 721px) {
+  :root {
+    --site-header-height: 110px;
+  }
+
+  .site-header.bar {
+    padding-top: calc(50px + env(safe-area-inset-top, 0px));
+    padding-bottom: 16px;
+    padding-left: 50px;
+    padding-right: 50px;
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 720px) {
   :root {
     /* Match real header/footer so content is not clipped underneath */
@@ -1363,11 +1371,8 @@ button.text-link {
     padding-bottom: 12px;
   }
 
-  .site-header,
-  .site-header.bar {
+  .site-header {
     padding-top: calc(20px + env(safe-area-inset-top, 0px));
-    padding-bottom: 12px;
-    align-items: center;
   }
 
   .site-wordmark {
