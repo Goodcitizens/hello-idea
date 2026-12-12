@@ -1362,7 +1362,7 @@ button.text-link {
   justify-content: flex-start;
   padding: calc(var(--site-header-height) + env(safe-area-inset-top, 0px) + 10px)
     var(--pad-right) var(--page-gutter) var(--pad-left);
-  background: var(--white);
+  background: var(--page-bg);
   cursor: default;
 }
 
