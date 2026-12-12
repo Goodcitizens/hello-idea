@@ -499,7 +499,7 @@ button.text-link {
   gap: 0;
   width: min(520px, 100%);
   max-width: 520px;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 6px;
 }
 
@@ -570,8 +570,8 @@ button.text-link {
 
 .landing-submit-arrow-icon {
   display: block;
-  width: 20px;
-  height: 12px;
+  width: 26px;
+  height: 16px;
 }
 
 .landing-submit-arrow:hover,
