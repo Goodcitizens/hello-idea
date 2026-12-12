@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Layout from "./Layout";
+import { getSessionId, startActivityTracker, trackPageView } from "../lib/tracker";
 let i = "https://www.goodcitizens.com.au/";
 let l = "ppp-screen";
 function LoadingCircle() {
@@ -241,7 +242,8 @@ ${s}`;
           mode: "perspective",
           idea: w || j,
           purpose: k,
-          stuck: E
+          stuck: E,
+          sessionId: getSessionId()
         })
       });
       let n = await e.json();
@@ -265,7 +267,8 @@ ${s}`;
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          password: p.trim()
+          password: p.trim(),
+          sessionId: getSessionId()
         })
       });
       let n = await e.json();
@@ -314,6 +317,17 @@ ${s}`;
   useEffect(() => () => X(), []);
   let Q = W || O;
   
+
+  useEffect(() => {
+    let path = "/";
+    if (s === "what") path = "/what";
+    else if (s === "who") path = "/who";
+    else if (s === "legal") path = "/legal";
+    else if (e === "tool") path = "/tool";
+    trackPageView(path);
+  }, [s, e]);
+  useEffect(() => startActivityTracker(), []);
+
   useEffect(() => {
     if (e !== "password" || s) {
       return undefined;

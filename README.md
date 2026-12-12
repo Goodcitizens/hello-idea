@@ -1,16 +1,38 @@
 # Purpose Progress Perspective
 
-**Live app:** https://hello-idea.vercel.app  
+**Live app:** https://hello-idea.co  
 
-Red-on-white PPP tool. Type an idea, press **Go**. No login, nothing saved.
+Red-on-white PPP tool. Type an idea, press **Go**. Idea content is not saved.
 
 **GitHub:** https://github.com/Goodcitizens/hello-idea  
 
 Pushing to `main` updates the live site (Vercel).
 
-## Run on your computer (optional)
+## Private admin analytics
 
-Only if you want to change the code:
+Hidden dashboard: `/admin` (not linked from the public site).
+
+### Vercel setup
+
+1. **Neon database (free)**  
+   Vercel → Project → Storage → Create Database → Neon (or Marketplace).  
+   This sets `DATABASE_URL` automatically.
+
+2. **Environment variables** (Project → Settings → Environment Variables):
+
+| Name | Purpose |
+|---|---|
+| `SITE_PASSWORD` / `NOTEBOOK_PASSWORD` | Existing notebook password (unchanged) |
+| `ADMIN_PASSWORD` | Admin dashboard password (set in Vercel only — e.g. start with Luna, then change) |
+| `ADMIN_SESSION_SECRET` | Long random string for signing admin cookies |
+| `OPENAI_API_KEY` | Existing AI key |
+| `DATABASE_URL` | From Neon |
+
+3. Redeploy after adding variables.
+
+Tracking starts from go-live. No historical data exists before that. Admin visits, localhost and known bots are excluded. Idea text, helper content and AI replies are never stored.
+
+## Run on your computer (optional)
 
 ```bash
 git clone https://github.com/Goodcitizens/hello-idea.git
@@ -19,4 +41,4 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. If **Go** says the API key is missing, add the same `OPENAI_API_KEY` you use on Vercel to a file called `.env.local` in the project folder.
+Open http://localhost:3000. Add secrets to `.env.local` as needed. Localhost traffic is not recorded in analytics.

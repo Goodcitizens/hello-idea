@@ -1,4 +1,6 @@
 import OpenAI from 'openai';
+import { recordAnalytics, shouldExcludeRequest } from '../../../lib/analytics';
+import { readGeo } from '../../../lib/geo';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -13,7 +15,15 @@ function getClient() {
 
 export async function POST(request) {
   try {
-    const { mode = 'idea', idea = '', extra = '', change = '', purpose = '', stuck = '' } = await request.json();
+    const {
+      mode = 'idea',
+      idea = '',
+      extra = '',
+      change = '',
+      purpose = '',
+      stuck = '',
+      sessionId = '',
+    } = await request.json();
 
     if (!process.env.OPENAI_API_KEY) {
       return jsonResponse({ error: 'Missing OPENAI_API_KEY in environment variables.' }, 500);
@@ -22,6 +32,22 @@ export async function POST(request) {
     const client = getClient();
 
     const finalChange = change || extra || '';
+
+    if (mode === 'perspective') {
+      try {
+        if (!shouldExcludeRequest(request)) {
+          const { country, city } = readGeo(request);
+          await recordAnalytics({
+            type: 'perspective_click',
+            sessionId: typeof sessionId === 'string' ? sessionId : '',
+            country,
+            city,
+          });
+        }
+      } catch {
+        // Analytics must never block the helper
+      }
+    }
 
     if (mode === 'idea') {
       const prompt = `

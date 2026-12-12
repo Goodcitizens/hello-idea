@@ -1,4 +1,6 @@
 import { timingSafeEqual } from 'crypto';
+import { recordAnalytics, shouldExcludeRequest } from '../../../lib/analytics';
+import { readGeo } from '../../../lib/geo';
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -21,15 +23,31 @@ export async function POST(request) {
   }
 
   let password = '';
+  let sessionId = '';
   try {
     const body = await request.json();
     password = typeof body?.password === 'string' ? body.password.trim() : '';
+    sessionId = typeof body?.sessionId === 'string' ? body.sessionId : '';
   } catch {
     return json({ ok: false }, 400);
   }
 
   if (!password || !safeEqual(password, expected)) {
     return json({ ok: false }, 401);
+  }
+
+  try {
+    if (!shouldExcludeRequest(request)) {
+      const { country, city } = readGeo(request);
+      await recordAnalytics({
+        type: 'login_success',
+        sessionId,
+        country,
+        city,
+      });
+    }
+  } catch {
+    // Analytics must never block notebook access
   }
 
   return json({ ok: true });
