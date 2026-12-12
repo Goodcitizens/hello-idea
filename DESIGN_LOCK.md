@@ -1,0 +1,43 @@
+# hello idea — APPROVED DESIGN LOCK
+
+**Status: LOCKED. Nik approved this. Do not redesign.**
+
+This file is the source of truth. Small tweak requests (spacing, one line of copy, one pixel) must NOT change anything listed here unless Nik explicitly asks to change that specific item.
+
+## Palette (locked)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--page-bg` | `#fcf9f4` | Cream / light brown paper |
+| `--ink` | `#675446` | Body text, links, burger, hint |
+| `--accent` | `#d75930` | Headline, wordmark, CTA underline/arrow, footer tagline |
+| `--font` | Greycliff CF | UI + body |
+| `--font-heavy` | Greycliff CF Heavy | Wordmark, “Got the notebook?” |
+| `--font-typewriter` | Special Elite | Password hint only |
+
+Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
+
+## Landing structure (locked)
+
+- Two-line burger (ink), top left
+- `hello idea.` wordmark (Heavy, accent), top right
+- Headline, three lines, accent, modest size (`--headline-display` ~34–42px)
+- Intro: “Get clarity on your idea and five simple steps to move it forward.”
+- “Learn more” underlined, ink, on its own line
+- “Got the notebook?” Heavy, ink
+- Password: **underline field** + accent **→** arrow (not a boxed input + Go button)
+- Hint in **Special Elite** typewriter: “Hint: Page 159. First word of the quote, beginning with F.”
+- “Don’t have the notebook?” underlined link only (no notebook icon)
+- Footer **stacked, left-aligned on all breakpoints**: accent tagline, then ink credit
+
+## Layout rules (locked)
+
+- One shared left edge for burger, content, and footer (`--content-inset` / `--pad-content-left`)
+- Footer must stay `align-items: flex-start` + `text-align: left` on mobile and desktop
+- Do not invent a second right-aligned footer for mobile
+
+## Agent rules
+
+1. If the request is a small tweak, edit only that property.
+2. Before shipping, diff against this lock list. If an unrelated lock item changed, revert it.
+3. Do not “improve” type, colour, password UI, burger, or footer alignment while doing spacing work.

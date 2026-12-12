@@ -1,7 +1,7 @@
-/* hello idea — editorial design system
-   Locked palette: cream paper (#fcf9f4), brown ink (#675446), terracotta accent (#d75930).
-   Greycliff only. Layout via shared tokens + .layout rail.
-   Never swap this palette back to pink-on-white when doing spacing tweaks. */
+/* hello idea — APPROVED DESIGN (see DESIGN_LOCK.md)
+   Locked: cream #fcf9f4, ink #675446, accent #d75930, Greycliff + Special Elite hint,
+   underline password + arrow, two-line burger, left-stacked footer on all breakpoints.
+   Small tweaks must not change locked items. Never revert to pink-on-white. */
 
 @font-face {
   font-family: Greycliff CF;
@@ -209,10 +209,12 @@ a {
 
 .site-footer--stacked .footer-tagline {
   color: var(--accent);
+  text-align: left;
 }
 
 .site-footer--stacked .footer-credit {
   color: var(--ink);
+  text-align: left;
 }
 
 .site-wordmark {
@@ -1492,7 +1494,9 @@ button.text-link {
   }
 
   .footer-tagline,
-  .footer-credit {
+  .footer-credit,
+  .site-footer--stacked .footer-tagline,
+  .site-footer--stacked .footer-credit {
     text-align: left;
     white-space: normal;
   }
