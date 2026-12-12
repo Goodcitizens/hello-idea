@@ -42,7 +42,7 @@
   --radius: 7px;
 
   /* Shared horizontal rail — every page content starts here */
-  --content-inset: 50px;
+  --content-inset: 11%;
   --page-gutter: 50px;
   --pad-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --pad-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
