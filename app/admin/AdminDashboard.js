@@ -28,6 +28,16 @@ function Stat({ label, value, note }) {
   );
 }
 
+function barLabel(row) {
+  if (row.label) return row.label;
+  if (row.flag || row.city || row.country) {
+    return `${row.flag ? `${row.flag} ` : ''}${
+      row.city ? `${row.city}${row.country ? `, ${row.country}` : ''}` : row.country
+    }`;
+  }
+  return 'Unknown';
+}
+
 function BarList({ rows, empty }) {
   if (!rows?.length) {
     return <p className="admin-empty">{empty}</p>;
@@ -36,11 +46,9 @@ function BarList({ rows, empty }) {
   return (
     <ul className="admin-bars">
       {rows.map((row) => (
-        <li key={`${row.country}-${row.city || row.country}`}>
+        <li key={row.device || `${row.country}-${row.city || row.country}`}>
           <div className="admin-bar-meta">
-            <span>
-              {row.flag} {row.city ? `${row.city}${row.country ? `, ${row.country}` : ''}` : row.country}
-            </span>
+            <span>{barLabel(row)}</span>
             <span>
               {row.visitors}
               {typeof row.percent === 'number' ? ` · ${row.percent}%` : ''}
@@ -234,6 +242,11 @@ export default function AdminDashboard({ initiallyAuthed }) {
             note="Deliberate Go only"
           />
         </div>
+      </section>
+
+      <section className="admin-section">
+        <h2 className="admin-section-title">Devices</h2>
+        <BarList rows={stats?.devices} empty="No device data yet." />
       </section>
 
       <section className="admin-section">

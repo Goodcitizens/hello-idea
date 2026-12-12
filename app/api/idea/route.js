@@ -1,6 +1,6 @@
 import OpenAI from 'openai';
 import { recordAnalytics, shouldExcludeRequest } from '../../../lib/analytics';
-import { readGeo } from '../../../lib/geo';
+import { detectDevice, readGeo } from '../../../lib/geo';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -42,6 +42,7 @@ export async function POST(request) {
             sessionId: typeof sessionId === 'string' ? sessionId : '',
             country,
             city,
+            device: detectDevice(request),
           });
         }
       } catch {

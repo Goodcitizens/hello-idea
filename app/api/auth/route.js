@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'crypto';
 import { recordAnalytics, shouldExcludeRequest } from '../../../lib/analytics';
-import { readGeo } from '../../../lib/geo';
+import { detectDevice, readGeo } from '../../../lib/geo';
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -44,6 +44,7 @@ export async function POST(request) {
         sessionId,
         country,
         city,
+        device: detectDevice(request),
       });
     }
   } catch {

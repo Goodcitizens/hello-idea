@@ -1,5 +1,5 @@
 import { recordAnalytics, shouldExcludeRequest } from '../../../lib/analytics';
-import { readGeo } from '../../../lib/geo';
+import { detectDevice, readGeo } from '../../../lib/geo';
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -26,6 +26,7 @@ export async function POST(request) {
     const path = typeof body?.path === 'string' ? body.path.slice(0, 64) : '/';
     const activeMsDelta = Number(body?.activeMsDelta) || 0;
     const { country, city } = readGeo(request);
+    const device = detectDevice(request);
 
     await recordAnalytics({
       type,
@@ -33,6 +34,7 @@ export async function POST(request) {
       path,
       country,
       city,
+      device,
       activeMsDelta,
     });
 
