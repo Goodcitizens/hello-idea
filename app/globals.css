@@ -1,5 +1,7 @@
 /* hello idea — editorial design system
-   Brand colour and Greycliff only. Layout via shared tokens + .layout rail. */
+   Locked palette: cream paper (#fcf9f4), brown ink (#675446), terracotta accent (#d75930).
+   Greycliff only. Layout via shared tokens + .layout rail.
+   Never swap this palette back to pink-on-white when doing spacing tweaks. */
 
 @font-face {
   font-family: Greycliff CF;
@@ -34,11 +36,17 @@
 }
 
 :root {
-  --red: #ea4125;
+  /* ===== LOCKED BRAND PALETTE ============================================
+     Light brown paper + brown type + terracotta accent.
+     DO NOT change these values for spacing, inset, or line-height tweaks.
+     ===================================================================== */
+  --ink: #675446;
+  --accent: #d75930;
+  --red: var(--accent); /* legacy alias — accent only, not body text */
   --white: #ffffff;
-  --page-bg: #fbfbfb;
-  --banner-bg: #f8eeeb;
-  --placeholder: #b3b3b3;
+  --page-bg: #fcf9f4;
+  --banner-bg: #f3ebe3;
+  --placeholder: #a8988c;
   --radius: 7px;
 
   /* Shared horizontal rail — every page content starts here */
@@ -90,7 +98,7 @@ body {
 
 body {
   min-height: 100vh;
-  color: var(--red);
+  color: var(--ink);
   background-color: var(--page-bg);
   font-family: var(--font);
   font-weight: 400;
@@ -126,7 +134,7 @@ button {
 }
 
 a {
-  color: var(--red);
+  color: var(--ink);
 }
 
 /* ——— Shell + chrome ——— */
@@ -194,13 +202,14 @@ a {
   font-size: 16px;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--red);
+  color: var(--accent);
   white-space: nowrap;
 }
 
 .site-header .burger-btn {
   height: 44px;
   width: 44px;
+  color: var(--accent);
 }
 
 .footer-tagline,
@@ -209,7 +218,7 @@ a {
   font-weight: 400;
   font-size: var(--text-footer);
   line-height: 1.35;
-  color: var(--red);
+  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -303,7 +312,7 @@ h2 span {
   background: none;
   border: 0;
   padding: 0;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .text-link {
@@ -378,6 +387,7 @@ button.text-link {
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
+  color: var(--accent);
 }
 
 .landing-headline-line {
@@ -433,7 +443,7 @@ button.text-link {
   line-height: 1.35;
   font-weight: 400;
   text-align: left;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .landing-pass-row {
@@ -459,7 +469,7 @@ button.text-link {
   padding: 0 14px;
   outline: none;
   font-size: var(--text-ui);
-  color: var(--red);
+  color: var(--ink);
 }
 
 .landing-pass-input::placeholder {
@@ -588,7 +598,7 @@ button.text-link {
   width: 79.48px;
   height: 36.26px;
   margin: 28px 0 var(--space-1);
-  color: var(--red);
+  color: var(--accent);
 }
 
 .book-note-wrap {
@@ -628,7 +638,7 @@ button.text-link {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  color: var(--red);
+  color: var(--ink);
   cursor: pointer;
   width: fit-content;
 }
@@ -703,6 +713,7 @@ button.text-link {
   margin-top: var(--space-3);
   font-size: var(--headline-sheet);
   line-height: 1;
+  color: var(--ink);
 }
 
 .sheet .landing-headline-line {
@@ -771,7 +782,7 @@ button.text-link {
   background: none;
   border: 0;
   padding: 0;
-  color: var(--red);
+  color: var(--ink);
   font-size: 14px;
   white-space: nowrap;
 }
@@ -785,7 +796,7 @@ button.text-link {
   border: 1px solid var(--red);
   border-radius: 50%;
   background: transparent;
-  color: var(--red);
+  color: var(--ink);
   font-weight: 400;
   font-size: 12px;
   line-height: 1;
@@ -833,15 +844,15 @@ button.text-link {
   font-weight: 400;
   line-height: 1;
   cursor: pointer;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .copy-btn-label {
-  color: var(--red);
+  color: var(--ink);
 }
 
 .copy-btn:hover:not(:disabled) {
-  background: rgba(234, 65, 37, 0.08);
+  background: rgba(215, 89, 48, 0.08);
 }
 
 .copy-btn:disabled {
@@ -930,10 +941,10 @@ button.text-link {
 @keyframes idea-box-pulse {
   0%,
   to {
-    border-color: var(--red);
+    border-color: var(--accent);
   }
   50% {
-    border-color: rgba(234, 65, 37, 0.35);
+    border-color: rgba(215, 89, 48, 0.35);
   }
 }
 
@@ -955,7 +966,7 @@ button.text-link {
   outline: none;
   resize: none;
   background: transparent;
-  color: var(--red);
+  color: var(--ink);
   font-size: var(--text-body);
   line-height: var(--text-body-lh);
   overflow: auto;
@@ -1036,7 +1047,7 @@ button.text-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  color: var(--red);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 400;
   line-height: 1;
@@ -1052,7 +1063,7 @@ button.text-link {
   height: 25px;
   flex: none;
   border-radius: 50%;
-  background-color: var(--red);
+  background-color: var(--accent);
   animation: loading-pulse 1s ease-in-out infinite;
 }
 
@@ -1077,7 +1088,7 @@ button.text-link {
   border: 1px solid var(--red);
   border-radius: var(--radius);
   background: var(--white);
-  color: var(--red);
+  color: var(--ink);
   padding: 0 16px;
   line-height: 1;
   font-weight: 400;
@@ -1093,7 +1104,7 @@ button.text-link {
 .btn.solid:focus-visible:not(:disabled),
 .btn.solid:hover:not(:disabled) {
   background: transparent;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .btn:disabled {
@@ -1105,7 +1116,7 @@ button.text-link {
   width: var(--control-height);
   min-width: var(--control-height);
   padding: 0;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .btn-icon svg {
@@ -1182,7 +1193,7 @@ button.text-link {
 .nav-burger.is-open .burger-btn {
   position: relative;
   z-index: 60;
-  color: var(--red);
+  color: var(--ink);
 }
 
 .burger-btn {
@@ -1195,7 +1206,7 @@ button.text-link {
   border: 0;
   border-radius: 0;
   background: none;
-  color: var(--red);
+  color: var(--ink);
   cursor: pointer;
   line-height: 1;
   font: inherit;
@@ -1207,14 +1218,14 @@ button.text-link {
 .burger-btn:focus-visible,
 .burger-btn:hover {
   background: none;
-  color: var(--red);
+  color: var(--ink);
   outline: none;
   box-shadow: none;
 }
 
 .nav-burger.is-open .burger-btn:focus-visible,
 .nav-burger.is-open .burger-btn:hover {
-  color: var(--red);
+  color: var(--ink);
 }
 
 .burger-icon {
@@ -1272,7 +1283,7 @@ button.text-link {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--red);
+  color: var(--ink);
   font-family: inherit;
   font-weight: 400;
   font-size: 30px;
@@ -1530,7 +1541,7 @@ button.text-link {
   max-width: 42rem;
   margin: 0 auto;
   padding: 28px 24px 64px;
-  color: var(--red);
+  color: var(--ink);
   background: var(--page-bg);
   box-sizing: border-box;
 }
@@ -1581,7 +1592,7 @@ button.text-link {
   border-radius: var(--radius);
   background: var(--white);
   padding: 0 14px;
-  color: var(--red);
+  color: var(--ink);
   font-size: 16px;
 }
 
@@ -1614,7 +1625,7 @@ button.text-link {
   appearance: none;
   border: 1px solid var(--red);
   background: transparent;
-  color: var(--red);
+  color: var(--ink);
   border-radius: var(--radius);
   height: 36px;
   padding: 0 12px;
@@ -1686,7 +1697,7 @@ button.text-link {
 
 .admin-bar-track {
   height: 6px;
-  background: rgba(234, 65, 37, 0.12);
+  background: rgba(215, 89, 48, 0.12);
   border-radius: 999px;
   overflow: hidden;
 }
