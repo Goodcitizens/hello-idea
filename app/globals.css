@@ -35,6 +35,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Special Elite;
+  src: url(/fonts/SpecialElite-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* ===== LOCKED BRAND PALETTE ============================================
      Light brown paper + brown type + terracotta accent.
@@ -50,7 +58,7 @@
   --radius: 7px;
 
   /* Shared horizontal rail — every page content starts here */
-  --content-inset: 11%;
+  --content-inset: 28px;
   --page-gutter: 28px;
   --pad-left: max(var(--page-gutter), env(safe-area-inset-left, 0px));
   --pad-right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
@@ -59,18 +67,19 @@
   /* Content widths (left edge shared; width may vary by screen) */
   --column: 42rem;
   --column-tool: 68rem;
-  --column-landing: min(52rem, 100%);
+  --column-landing: min(28rem, 100%);
 
-  /* Type scale */
+  /* Type scale — approved landing uses quieter display size */
   --font: Greycliff CF, Greycliffe, sans-serif;
   --font-heavy: Greycliff CF Heavy, Greycliff CF, Greycliffe, sans-serif;
-  --text-body: 18px;
+  --font-typewriter: Special Elite, "Courier New", Courier, monospace;
+  --text-body: 16px;
   --text-body-lh: 1.45;
   --text-meta: 13px;
   --text-ui: 16px;
   --text-footer: clamp(9.5px, 0.12rem + 2.35vw, 13px);
-  --headline-display: clamp(64px, 5.2vw, 72px);
-  --headline-sheet: clamp(42px, 4.2vw, 56px);
+  --headline-display: clamp(34px, 3.6vw, 42px);
+  --headline-sheet: clamp(34px, 3.6vw, 44px);
   --headline-section: 20px;
 
   /* Controls + rhythm */
@@ -409,7 +418,7 @@ button.text-link {
   display: block;
   margin: 0;
   padding: 0;
-  line-height: 1.08;
+  line-height: 1.18;
 }
 
 .landing-headline-line:first-child {
@@ -461,9 +470,11 @@ button.text-link {
 
 .landing-start {
   margin: 0 0 var(--space-2);
+  font-family: var(--font-heavy);
   font-size: var(--text-body);
   line-height: 1.35;
-  font-weight: 500;
+  font-weight: 800;
+  font-synthesis: none;
   text-align: left;
   color: var(--ink);
 }
@@ -480,10 +491,11 @@ button.text-link {
 
 .landing-pass-row--line {
   align-items: center;
-  gap: 12px;
-  max-width: 280px;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
+  gap: 14px;
+  width: min(360px, 100%);
+  max-width: 360px;
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 4px;
 }
 
 .landing-pass-input {
@@ -533,11 +545,13 @@ button.text-link {
 .landing-submit-arrow {
   flex: 0 0 auto;
   margin: 0;
-  padding: 0 2px 2px;
+  padding: 0 2px 4px;
   border: 0;
   background: none;
   color: var(--accent);
-  font-size: 22px;
+  font-family: var(--font);
+  font-size: 26px;
+  font-weight: 500;
   line-height: 1;
   cursor: pointer;
 }
@@ -550,10 +564,12 @@ button.text-link {
 
 .landing-form .landing-hint {
   margin: 10px 0 0;
-  max-width: 42ch;
+  max-width: 48ch;
   text-align: left;
-  font-size: var(--text-meta);
-  line-height: 1.35;
+  font-family: var(--font-typewriter);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
   opacity: 1;
   color: var(--ink);
 }
@@ -1418,18 +1434,23 @@ button.text-link {
 }
 
 
-/* Desktop chrome spacing only — do not alter content rail / typography */
+/* Desktop header — match approved tight chrome; same left edge as content */
 @media (min-width: 721px) {
   :root {
-    --site-header-height: 110px;
+    --site-header-height: 72px;
   }
 
   .site-header.bar {
-    padding-top: calc(50px + env(safe-area-inset-top, 0px));
-    padding-bottom: 16px;
-    padding-left: 50px;
-    padding-right: 50px;
-    align-items: flex-start;
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-bottom: 12px;
+    padding-left: var(--pad-content-left);
+    padding-right: var(--pad-right);
+    align-items: center;
+  }
+
+  .site-footer--stacked {
+    padding-left: var(--pad-content-left);
+    padding-right: var(--pad-right);
   }
 }
 
