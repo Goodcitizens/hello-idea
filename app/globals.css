@@ -1482,13 +1482,18 @@ button.text-link {
     font-size: 15px;
   }
 
-  .site-footer {
-    align-items: flex-end;
+  .site-footer,
+  .site-footer--stacked {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-left: var(--pad-content-left);
+    padding-right: var(--pad-right);
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
 
   .footer-tagline,
   .footer-credit {
+    text-align: left;
     white-space: normal;
   }
 
