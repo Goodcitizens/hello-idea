@@ -25,7 +25,7 @@ export async function POST(request) {
       {
         ok: false,
         error:
-          'Admin login is not configured. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in Vercel.',
+          'Admin login is not configured. In Vercel → Settings → Environment Variables, add ADMIN_PASSWORD (e.g. Luna), then Redeploy.',
       },
       503,
     );

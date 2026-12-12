@@ -23,12 +23,13 @@ Hidden dashboard: `/admin` (not linked from the public site).
 | Name | Purpose |
 |---|---|
 | `SITE_PASSWORD` / `NOTEBOOK_PASSWORD` | Existing notebook password (unchanged) |
-| `ADMIN_PASSWORD` | Admin dashboard password (set in Vercel only — e.g. start with Luna, then change) |
-| `ADMIN_SESSION_SECRET` | Long random string for signing admin cookies |
+| `ADMIN_PASSWORD` | Admin dashboard password — set to `Luna` (or anything you prefer). Change anytime in Vercel. |
 | `OPENAI_API_KEY` | Existing AI key |
-| `DATABASE_URL` | From Neon |
+| `DATABASE_URL` | From Neon (needed for stats; login works with only `ADMIN_PASSWORD`) |
 
-3. Redeploy after adding variables.
+Optional: `ADMIN_SESSION_SECRET` (long random string). If omitted, a secret is derived from `ADMIN_PASSWORD`.
+
+3. Redeploy after adding variables. Then open `/admin` and sign in with that password.
 
 Tracking starts from go-live. No historical data exists before that. Admin visits, localhost and known bots are excluded. Idea text, helper content and AI replies are never stored.
 
