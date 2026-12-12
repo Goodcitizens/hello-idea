@@ -1475,8 +1475,8 @@ button.text-link {
     padding-right: var(--pad-right);
   }
 
-  .landing-start {
-    font-size: calc(var(--text-body) + 5pt);
+  .landing-screen .landing-start {
+    font-size: 21px; /* 16px body + 5 — desktop only */
   }
 }
 
