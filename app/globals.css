@@ -191,6 +191,21 @@ a {
   padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
+.site-footer--stacked {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.site-footer--stacked .footer-tagline {
+  color: var(--accent);
+}
+
+.site-footer--stacked .footer-credit {
+  color: var(--ink);
+}
+
 .site-wordmark {
   margin: 0;
   display: inline-flex;
@@ -209,7 +224,7 @@ a {
 .site-header .burger-btn {
   height: 44px;
   width: 44px;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .footer-tagline,
@@ -415,6 +430,11 @@ button.text-link {
   margin: 1.25rem 0 0;
   max-width: 34rem;
   letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.landing-learn {
+  margin: 0.35rem 0 0;
 }
 
 .landing-intro-line {
@@ -425,9 +445,11 @@ button.text-link {
   margin-top: 0.08em;
 }
 
-.landing-intro .text-link {
+.landing-intro .text-link,
+.landing-learn .text-link {
   display: inline;
   padding: 0;
+  color: var(--ink);
 }
 
 .landing-form {
@@ -441,7 +463,7 @@ button.text-link {
   margin: 0 0 var(--space-2);
   font-size: var(--text-body);
   line-height: 1.35;
-  font-weight: 400;
+  font-weight: 500;
   text-align: left;
   color: var(--ink);
 }
@@ -454,6 +476,14 @@ button.text-link {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+}
+
+.landing-pass-row--line {
+  align-items: center;
+  gap: 12px;
+  max-width: 280px;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
 }
 
 .landing-pass-input {
@@ -472,6 +502,18 @@ button.text-link {
   color: var(--ink);
 }
 
+.landing-pass-input--line {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: none;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
 .landing-pass-input::placeholder {
   color: var(--placeholder);
   opacity: 1;
@@ -488,13 +530,32 @@ button.text-link {
   font-size: var(--text-ui);
 }
 
+.landing-submit-arrow {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 2px 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.landing-submit-arrow:hover,
+.landing-submit-arrow:focus-visible {
+  outline: none;
+  opacity: 0.75;
+}
+
 .landing-form .landing-hint {
   margin: 10px 0 0;
   max-width: 42ch;
   text-align: left;
   font-size: var(--text-meta);
   line-height: 1.35;
-  opacity: 0.55;
+  opacity: 1;
+  color: var(--ink);
 }
 
 .landing-hint-label {
@@ -518,7 +579,11 @@ button.text-link {
 }
 
 .landing-notebook {
-  margin: 0;
+  margin: 18px 0 0;
+}
+
+.landing-notebook .text-link {
+  color: var(--ink);
 }
 
 .hint {
@@ -1235,6 +1300,11 @@ button.text-link {
   gap: 5px;
   width: 22px;
   height: 18px;
+}
+
+.burger-icon--two {
+  gap: 7px;
+  height: 14px;
 }
 
 .burger-icon span {
