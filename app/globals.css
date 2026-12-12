@@ -1556,7 +1556,7 @@ button.text-link {
 
   .landing-start {
     margin-bottom: 10px;
-    font-size: 16px;
+    font-size: 21px; /* 16px + 5 — mobile only */
   }
 
   .landing-form .landing-hint {
