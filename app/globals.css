@@ -72,7 +72,7 @@
   /* Type scale — approved landing uses quieter display size */
   --font: Greycliff CF, Greycliffe, sans-serif;
   --font-heavy: Greycliff CF Heavy, Greycliff CF, Greycliffe, sans-serif;
-  --font-typewriter: Special Elite, "Courier New", Courier, monospace;
+  --font-typewriter: "Courier New", Courier, Special Elite, monospace;
   --text-body: 16px;
   --text-body-lh: 1.45;
   --text-meta: 13px;
@@ -439,7 +439,7 @@ button.text-link {
 
 .landing-intro {
   margin: 1.25rem 0 0;
-  max-width: 34rem;
+  max-width: 22rem;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
@@ -551,9 +551,10 @@ button.text-link {
   border: 0;
   background: none;
   color: var(--accent);
-  font-family: var(--font);
-  font-size: 26px;
-  font-weight: 500;
+  font-family: var(--font-heavy);
+  font-size: 28px;
+  font-weight: 800;
+  font-synthesis: none;
   line-height: 1;
   cursor: pointer;
 }
@@ -566,12 +567,15 @@ button.text-link {
 
 .landing-form .landing-hint {
   margin: 10px 0 0;
-  max-width: 48ch;
+  max-width: none;
+  width: max-content;
+  max-width: min(100%, 52ch);
   text-align: left;
   font-family: var(--font-typewriter);
   font-size: 13px;
   line-height: 1.4;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
+  white-space: nowrap;
   opacity: 1;
   color: var(--ink);
 }
@@ -1537,7 +1541,10 @@ button.text-link {
 
   .landing-form .landing-hint {
     max-width: none;
-  }
+      white-space: normal;
+    width: auto;
+    max-width: 100%;
+}
 
   .landing-hint-br {
     display: block;
