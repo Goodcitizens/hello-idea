@@ -296,9 +296,9 @@ footer.bar {
 
 .landing-headline,
 h1 {
-  font-family: var(--font-heavy);
-  font-weight: 800;
-  font-synthesis: none;
+  font-family: var(--font);
+  font-weight: 700;
+  font-synthesis: weight;
 }
 
 .tedx-heavy,
@@ -410,10 +410,10 @@ button.text-link {
   flex-direction: column;
   gap: 0;
   margin: 0;
-  font-family: var(--font-heavy);
+  font-family: var(--font);
   font-size: var(--headline-display);
-  font-weight: 800;
-  font-synthesis: none;
+  font-weight: 700;
+  font-synthesis: weight;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -497,8 +497,8 @@ button.text-link {
 .landing-pass-row--line {
   align-items: center;
   gap: 0;
-  width: min(440px, 100%);
-  max-width: 440px;
+  width: min(520px, 100%);
+  max-width: 520px;
   border-bottom: 2px solid var(--accent);
   padding-bottom: 6px;
 }
@@ -582,8 +582,8 @@ button.text-link {
 
 .landing-form .landing-hint {
   margin: 8px 0 0;
-  width: min(440px, 100%);
-  max-width: min(440px, 100%);
+  width: max-content;
+  max-width: 100%;
   text-align: left;
   font-family: var(--font-typewriter);
   font-size: 13px;
@@ -591,8 +591,7 @@ button.text-link {
   line-height: 1.35;
   letter-spacing: 0;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: clip;
+  overflow: visible;
   opacity: 1;
   color: var(--ink);
 }

@@ -21,7 +21,7 @@ Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
 
 - Two-line burger (ink), top left
 - `hello idea.` wordmark (Heavy, accent), top right
-- Headline, three lines, accent, **Greycliff Heavy (800)**, modest size (`--headline-display` ~34–42px)
+- Headline, three lines, accent, **Greycliff Bold (700)** — not Heavy, modest size (`--headline-display` ~34–42px)
 - Intro: “In seconds get clarity on your idea and five simple steps to move it forward.”
 - “Learn more” underlined, ink, on its own line
 - “Got the notebook?” Heavy, ink
