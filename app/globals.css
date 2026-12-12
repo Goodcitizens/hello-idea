@@ -369,29 +369,25 @@ button.text-link {
 }
 
 .landing-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   margin: 0;
   font-size: var(--headline-display);
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .landing-headline-line {
   display: block;
-  line-height: 1.08;
+  margin: 0;
+  padding: 0;
+  line-height: 1.05;
 }
 
 .landing-headline-line:first-child {
-  margin-bottom: 0;
   white-space: nowrap;
-}
-
-.landing-headline-line:nth-child(2) {
-  margin-bottom: 0;
-}
-
-.landing-headline-line:nth-child(3) {
-  margin-top: 0;
 }
 
 .landing-headline-line-mid {
@@ -705,7 +701,7 @@ button.text-link {
 .sheet .landing-headline {
   margin-top: var(--space-3);
   font-size: var(--headline-sheet);
-  line-height: 1.08;
+  line-height: 1;
 }
 
 .sheet .ppp-points {
@@ -1433,12 +1429,12 @@ button.text-link {
 
   .landing-headline {
     font-size: var(--headline-display);
-    line-height: 1.1;
+    line-height: 1;
     letter-spacing: -0.025em;
   }
 
   .landing-headline-line {
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   /* Keep the three intentional line breaks; avoid a 4th wrap */
