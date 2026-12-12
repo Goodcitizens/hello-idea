@@ -1608,6 +1608,20 @@ button.text-link {
     max-width: 220px;
   }
 
+  .landing-pass-row--line {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .landing-pass-input--line {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .landing-pass-row--line .landing-submit-arrow {
+    margin-left: auto;
+  }
+
   .nav-menu-item {
     font-size: 26px;
   }
