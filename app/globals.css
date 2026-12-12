@@ -1474,6 +1474,10 @@ button.text-link {
     padding-left: var(--pad-content-left);
     padding-right: var(--pad-right);
   }
+
+  .landing-start {
+    font-size: calc(var(--text-body) + 5pt);
+  }
 }
 
 @media (max-width: 720px) {
