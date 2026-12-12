@@ -13,7 +13,7 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--accent` | `#d75930` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
 | `--font-heavy` | Greycliff CF Heavy | Wordmark, “Got the notebook?” |
-| `--font-typewriter` | Courier New (Special Elite fallback) | Password hint only |
+| `--font-typewriter` | Courier Prime | Password hint only — clean slab mono matching approved landing |
 
 Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
 

@@ -1,5 +1,5 @@
 /* hello idea — APPROVED DESIGN (see DESIGN_LOCK.md)
-   Locked: cream #fcf9f4, ink #675446, accent #d75930, Greycliff + Special Elite hint,
+   Locked: cream #fcf9f4, ink #675446, accent #d75930, Greycliff + Courier Prime hint,
    underline password + arrow, two-line burger, left-stacked footer on all breakpoints.
    Small tweaks must not change locked items. Never revert to pink-on-white. */
 
@@ -36,8 +36,8 @@
 }
 
 @font-face {
-  font-family: Special Elite;
-  src: url(/fonts/SpecialElite-Regular.woff2) format("woff2");
+  font-family: Courier Prime;
+  src: url(/fonts/CourierPrime-Regular.woff2) format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,7 +72,7 @@
   /* Type scale — approved landing uses quieter display size */
   --font: Greycliff CF, Greycliffe, sans-serif;
   --font-heavy: Greycliff CF Heavy, Greycliff CF, Greycliffe, sans-serif;
-  --font-typewriter: "Courier New", Courier, Special Elite, monospace;
+  --font-typewriter: "Courier Prime", "Courier New", Courier, ui-monospace, monospace;
   --text-body: 16px;
   --text-body-lh: 1.45;
   --text-meta: 13px;
