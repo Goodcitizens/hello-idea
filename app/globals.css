@@ -369,6 +369,7 @@ button.text-link {
 }
 
 .landing-headline {
+  /* flex only to kill uneven parent-strut gaps — keep existing type metrics */
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -383,7 +384,7 @@ button.text-link {
   display: block;
   margin: 0;
   padding: 0;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .landing-headline-line:first-child {
@@ -702,6 +703,10 @@ button.text-link {
   margin-top: var(--space-3);
   font-size: var(--headline-sheet);
   line-height: 1;
+}
+
+.sheet .landing-headline-line {
+  line-height: 1.08;
 }
 
 .sheet .ppp-points {
@@ -1434,7 +1439,7 @@ button.text-link {
   }
 
   .landing-headline-line {
-    line-height: 1.05;
+    line-height: 1.1;
   }
 
   /* Keep the three intentional line breaks; avoid a 4th wrap */
