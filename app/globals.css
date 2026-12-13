@@ -1,5 +1,5 @@
 /* hello idea — APPROVED DESIGN (see DESIGN_LOCK.md)
-   Locked: cream #fcf9f4, ink #675446, accent #d75930, Greycliff + Courier Prime hint,
+   Locked: cream #fcf9f4, ink #675446, accent #ea4125, Greycliff + Courier Prime hint,
    underline password + arrow, two-line burger, left-stacked footer on all breakpoints.
    Small tweaks must not change locked items. Never revert to pink-on-white. */
 
@@ -45,11 +45,11 @@
 
 :root {
   /* ===== LOCKED BRAND PALETTE ============================================
-     Light brown paper + brown type + terracotta accent.
+     Light brown paper + brown type + bright neon orange accent.
      DO NOT change these values for spacing, inset, or line-height tweaks.
      ===================================================================== */
   --ink: #675446;
-  --accent: #d75930;
+  --accent: #ea4125;
   --red: var(--accent); /* legacy alias — accent only, not body text */
   --white: #ffffff;
   --page-bg: #fcf9f4;
@@ -323,9 +323,9 @@ h2 {
 
 .tool h2 {
   color: var(--ink);
-  font-family: var(--font);
-  font-weight: 700;
-  font-synthesis: weight;
+  font-family: var(--font-heavy);
+  font-weight: 800;
+  font-synthesis: none;
 }
 
 .tool h2 span,
@@ -336,9 +336,9 @@ h2 span {
 
 .tool h2 span {
   margin-left: 0.25em;
-  color: var(--ink);
-  font-family: var(--font-typewriter);
-  font-weight: 400;
+  color: var(--accent);
+  font-family: var(--font);
+  font-weight: 300;
   font-synthesis: none;
 }
 
@@ -962,7 +962,7 @@ button.text-link {
 }
 
 .copy-btn:hover:not(:disabled) {
-  background: rgba(215, 89, 48, 0.08);
+  background: rgba(234, 65, 37, 0.08);
 }
 
 .copy-btn:disabled {
@@ -1054,7 +1054,7 @@ button.text-link {
     border-color: var(--accent);
   }
   50% {
-    border-color: rgba(215, 89, 48, 0.35);
+    border-color: rgba(234, 65, 37, 0.35);
   }
 }
 
@@ -1279,10 +1279,17 @@ button.text-link {
   padding: var(--space-2) 14px;
   font-size: 17px;
   line-height: 1.25;
+  font-weight: 400;
   text-align: center;
-  color: var(--white);
+  color: #ffffff;
+  background-color: var(--ink);
   background: var(--ink);
   border-radius: var(--radius);
+}
+
+.banner,
+.banner strong {
+  color: #ffffff;
 }
 
 .banner strong,
@@ -1846,7 +1853,7 @@ button.text-link {
 
 .admin-bar-track {
   height: 6px;
-  background: rgba(215, 89, 48, 0.12);
+  background: rgba(234, 65, 37, 0.12);
   border-radius: 999px;
   overflow: hidden;
 }

@@ -10,10 +10,10 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | --- | --- | --- |
 | `--page-bg` | `#fcf9f4` | Cream / light brown paper |
 | `--ink` | `#675446` | Body text, links, burger, hint |
-| `--accent` | `#d75930` | Headline, wordmark, CTA underline/arrow, footer tagline |
+| `--accent` | `#ea4125` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
 | `--font-heavy` | Greycliff CF Heavy | Wordmark, “Got the notebook?” |
-| `--font-typewriter` | Courier Prime | Password hint only — clean slab mono matching approved landing |
+| `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
 Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
 
@@ -26,7 +26,7 @@ Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
 - “Learn more” underlined, ink, on its own line
 - “Got the notebook?” Heavy, ink
 - Password: **2px accent underline** (~440px) + stroked SVG arrow (not a boxed Go button)
-- Hint in **system mono / Courier Prime**, one single line: “Hint: Page 159. First word of the quote, beginning with F.”
+- Hint in **system mono / hint mono / Greycliff as specified**, one single line: “Hint: Page 159. First word of the quote, beginning with F.”
 - “Don’t have the notebook?” underlined link only (no notebook icon)
 - Footer **stacked, left-aligned on all breakpoints**: accent tagline, then ink credit
 
@@ -41,3 +41,9 @@ Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
 1. If the request is a small tweak, edit only that property.
 2. Before shipping, diff against this lock list. If an unrelated lock item changed, revert it.
 3. Do not “improve” type, colour, password UI, burger, or footer alignment while doing spacing work.
+
+## Tool page (after login)
+
+- **Your idea / Purpose / Progress / Perspective** — Greycliff Heavy, brown (`--ink`)
+- Parentheticals — Greycliff Light (300), bright orange (`--accent`)
+- Save-warning banner — solid brown (`--ink`) background, white type
