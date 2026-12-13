@@ -322,7 +322,10 @@ h2 {
 }
 
 .tool h2 {
-  font-weight: 500;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  font-synthesis: weight;
 }
 
 .tool h2 span,
@@ -333,6 +336,10 @@ h2 span {
 
 .tool h2 span {
   margin-left: 0.25em;
+  color: var(--ink);
+  font-family: var(--font-typewriter);
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 .text-btn {
