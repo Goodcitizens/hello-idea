@@ -10,12 +10,12 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | --- | --- | --- |
 | `--page-bg` | `#fcf9f4` | Cream / light brown paper |
 | `--ink` | `#675446` | Body text, links, burger, hint |
-| `--accent` | `#ea4125` | Headline, wordmark, CTA underline/arrow, footer tagline |
+| `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
 | `--font-heavy` | Greycliff CF Heavy | Wordmark, “Got the notebook?” |
 | `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
-Never return to pink-on-white (`#ea4125` on `#fbfbfb`) for the public site.
+Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
 ## Landing structure (locked)
 

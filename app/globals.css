@@ -1,5 +1,5 @@
 /* hello idea — APPROVED DESIGN (see DESIGN_LOCK.md)
-   Locked: cream #fcf9f4, ink #675446, accent #ea4125, Greycliff + Courier Prime hint,
+   Locked: cream #fcf9f4, ink #675446, accent #FF5C28, Greycliff + Courier Prime hint,
    underline password + arrow, two-line burger, left-stacked footer on all breakpoints.
    Small tweaks must not change locked items. Never revert to pink-on-white. */
 
@@ -49,7 +49,7 @@
      DO NOT change these values for spacing, inset, or line-height tweaks.
      ===================================================================== */
   --ink: #675446;
-  --accent: #ea4125;
+  --accent: #FF5C28;
   --red: var(--accent); /* legacy alias — accent only, not body text */
   --white: #ffffff;
   --page-bg: #fcf9f4;
@@ -962,7 +962,7 @@ button.text-link {
 }
 
 .copy-btn:hover:not(:disabled) {
-  background: rgba(234, 65, 37, 0.08);
+  background: rgba(255, 92, 40, 0.08);
 }
 
 .copy-btn:disabled {
@@ -1054,7 +1054,7 @@ button.text-link {
     border-color: var(--accent);
   }
   50% {
-    border-color: rgba(234, 65, 37, 0.35);
+    border-color: rgba(255, 92, 40, 0.35);
   }
 }
 
@@ -1853,7 +1853,7 @@ button.text-link {
 
 .admin-bar-track {
   height: 6px;
-  background: rgba(234, 65, 37, 0.12);
+  background: rgba(255, 92, 40, 0.12);
   border-radius: 999px;
   overflow: hidden;
 }
