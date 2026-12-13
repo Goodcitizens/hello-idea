@@ -1280,7 +1280,8 @@ button.text-link {
   font-size: 17px;
   line-height: 1.25;
   text-align: center;
-  background: var(--banner-bg);
+  color: var(--white);
+  background: var(--ink);
   border-radius: var(--radius);
 }
 
