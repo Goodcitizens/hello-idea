@@ -17,10 +17,9 @@ function safeEqual(a, b) {
 }
 
 export async function POST(request) {
-  const expected = process.env.SITE_PASSWORD || process.env.NOTEBOOK_PASSWORD;
-  if (!expected) {
-    return json({ ok: false, error: 'Sign-in is temporarily unavailable.' }, 503);
-  }
+  // Notebook password matches the on-site hint (page 48, begins with K).
+  // Use SITE_PASSWORD_OVERRIDE only if you need a temporary different value.
+  const expected = process.env.SITE_PASSWORD_OVERRIDE || 'Keep';
 
   let password = '';
   let sessionId = '';
