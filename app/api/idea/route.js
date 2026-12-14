@@ -33,12 +33,12 @@ export async function POST(request) {
 
     const finalChange = change || extra || '';
 
-    if (mode === 'perspective') {
+    if (mode === 'idea' || mode === 'perspective') {
       try {
         if (!shouldExcludeRequest(request)) {
           const { country, city } = readGeo(request);
           await recordAnalytics({
-            type: 'perspective_click',
+            type: mode === 'perspective' ? 'perspective_click' : 'idea_click',
             sessionId: typeof sessionId === 'string' ? sessionId : '',
             country,
             city,

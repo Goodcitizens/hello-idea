@@ -232,8 +232,13 @@ export default function AdminDashboard({ initiallyAuthed }) {
       </section>
 
       <section className="admin-section">
-        <h2 className="admin-section-title">Perspective</h2>
+        <h2 className="admin-section-title">Idea helper</h2>
         <div className="admin-grid">
+          <Stat
+            label="Idea Go clicks"
+            value={loadingStats && !totals ? '…' : (totals?.ideaClicks ?? 0).toLocaleString()}
+            note="First idea box Go"
+          />
           <Stat
             label="Perspective Go clicks"
             value={

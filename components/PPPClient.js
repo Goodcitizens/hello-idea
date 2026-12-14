@@ -175,7 +175,8 @@ export default function PPPClient() {
         body: JSON.stringify({
           mode: "idea",
           idea: j || w,
-          change: b
+          change: b,
+          sessionId: getSessionId()
         })
       });
       let n = await e.json();
