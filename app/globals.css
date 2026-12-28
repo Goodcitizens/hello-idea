@@ -225,7 +225,7 @@ a {
   font-family: var(--font-heavy);
   font-weight: 800;
   font-synthesis: none;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -441,6 +441,20 @@ button.text-link {
   white-space: nowrap;
 }
 
+.landing-screen .landing-headline {
+  font-family: var(--font-heavy);
+  font-weight: 800;
+  font-synthesis: none;
+}
+
+.landing-screen .landing-headline-line {
+  line-height: 1;
+}
+
+.landing-screen .landing-headline-line:first-child {
+  margin-bottom: 0.2em;
+}
+
 .landing-copy {
   font-size: var(--text-body);
   line-height: var(--text-body-lh);
@@ -449,13 +463,14 @@ button.text-link {
 
 .landing-intro {
   margin: 1.25rem 0 0;
-  max-width: 22rem;
+  max-width: 18.5em;
+  line-height: 1.5;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 .landing-learn {
-  margin: 0.55rem 0 0;
+  margin: 11px 0 0;
 }
 
 .landing-intro-line {
@@ -1523,7 +1538,7 @@ button.text-link {
     --site-footer-height: 64px;
     --page-gutter: 24px;
     --content-inset: 24px;
-    /* Size to the available width so the headline stays on 3 lines */
+    /* On phones "them." wraps onto its own line; wider screens fit three lines */
     --headline-display: clamp(24px, (100vw - 48px) * 0.1, 44px);
     --headline-sheet: var(--headline-display);
     --column: 100%;
@@ -1538,10 +1553,6 @@ button.text-link {
 
   .site-header {
     padding-top: calc(20px + env(safe-area-inset-top, 0px));
-  }
-
-  .site-wordmark {
-    font-size: 15px;
   }
 
   .site-footer,
@@ -1573,13 +1584,13 @@ button.text-link {
   .landing-screen {
     justify-content: flex-start;
     padding-top: 8px;
-    padding-bottom: 24px;
+    padding-bottom: 16px;
   }
 
   .landing-block {
     max-width: none;
     margin-inline: 0;
-    padding-bottom: 16px;
+    padding-bottom: 0;
   }
 
   .landing-hero {
@@ -1587,20 +1598,22 @@ button.text-link {
   }
 
   .landing-form {
-    margin-top: 28px;
+    margin-top: clamp(32px, 8.5vh, 60px);
   }
 
   .landing-start {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 21px; /* 16px + 5 — mobile only */
   }
 
   .landing-form .landing-hint {
-    max-width: none;
-      white-space: normal;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
     width: auto;
-    max-width: 100%;
-}
+    max-width: min(100%, 40ch);
+  }
 
   .landing-hint-br {
     display: block;
@@ -1623,10 +1636,22 @@ button.text-link {
     white-space: nowrap;
   }
 
+  .landing-screen .landing-headline {
+    letter-spacing: -0.02em;
+  }
+
+  .landing-screen .landing-headline-line:nth-child(3) {
+    white-space: normal;
+  }
+
   .landing-intro {
-    margin-top: 14px;
+    margin-top: 16px;
     font-size: 16px;
-    line-height: 1.4;
+    line-height: 1.5;
+  }
+
+  .landing-notebook {
+    margin-top: clamp(20px, 4.5vh, 34px);
   }
 
   .landing-intro-line {
@@ -1692,7 +1717,7 @@ button.text-link {
   }
 }
 
-@media (max-height: 700px) {
+@media (max-height: 700px) and (min-width: 721px) {
   .landing-screen {
     justify-content: flex-start;
     padding-top: 8px;
