@@ -21,7 +21,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
 - Two-line burger (ink), top left
 - `hello idea.` wordmark (Heavy, accent), top right
-- Headline, accent, **Greycliff CF Heavy (800)**, with even line spacing (line-height 1.06), display size (`--headline-display` ~46–104px desktop, scaled to the viewport, width-fitted up to 44px mobile)
+- Headline, accent, **Greycliff CF Bold (700)**, with even line spacing (line-height 1.06), display size (`--headline-display` ~46–104px desktop, scaled to the viewport, width-fitted up to 44px mobile)
 - On phones, “them.” wraps onto its own fourth line; on wider screens the headline stays on three lines
 - Intro: “Get clarity on your idea and four simple steps to move it forward.”
 - Actions side by side: “Start here →” (solid accent button, white text, minimal corners, no shadow) and “Learn more” (underlined, ink)
