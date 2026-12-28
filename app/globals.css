@@ -448,11 +448,7 @@ button.text-link {
 }
 
 .landing-screen .landing-headline-line {
-  line-height: 1;
-}
-
-.landing-screen .landing-headline-line:first-child {
-  margin-bottom: 0.2em;
+  line-height: 1.06;
 }
 
 .landing-copy {
