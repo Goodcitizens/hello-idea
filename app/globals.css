@@ -443,8 +443,8 @@ button.text-link {
 
 .landing-screen .landing-headline {
   font-family: var(--font);
-  font-weight: 700;
-  font-synthesis: weight;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 .landing-screen .landing-headline-line {
