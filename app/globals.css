@@ -469,8 +469,81 @@ button.text-link {
   color: var(--ink);
 }
 
-.landing-learn {
-  margin: 11px 0 0;
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--control-height);
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.landing-cta-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+.landing-cta:hover {
+  opacity: 0.88;
+}
+
+.landing-cta:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.landing-actions button.landing-learn {
+  padding: 10px 0;
+  color: var(--ink);
+}
+
+.landing-access {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  scroll-margin-top: 88px;
+  scroll-margin-bottom: 88px;
+  transition: grid-template-rows 0.4s ease-in-out,
+    opacity 0.28s ease, visibility 0s linear 0.4s;
+}
+
+.landing-access.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows 0.4s ease-in-out,
+    opacity 0.28s ease 0.06s, visibility 0s;
+}
+
+.landing-access-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-access,
+  .landing-access.is-open,
+  .landing-cta {
+    transition: none;
+  }
 }
 
 .landing-intro-line {
@@ -481,8 +554,7 @@ button.text-link {
   margin-top: 0.08em;
 }
 
-.landing-intro .text-link,
-.landing-learn .text-link {
+.landing-intro .text-link {
   display: inline;
   padding: 0;
   color: var(--ink);
@@ -1520,6 +1592,12 @@ button.text-link {
     padding-right: var(--pad-right);
   }
 
+  /* Fixed top offset so revealing the password section doesn't shift the headline */
+  .landing-screen {
+    justify-content: flex-start;
+    padding-top: clamp(16px, calc(50vh - 330px), 200px);
+  }
+
   /* Let the headline extend past the 28rem column so its three lines stay intact */
   .landing-screen .landing-headline {
     width: max-content;
@@ -1583,8 +1661,8 @@ button.text-link {
 
   .landing-screen {
     justify-content: flex-start;
-    padding-top: 8px;
-    padding-bottom: 16px;
+    padding-top: clamp(16px, 4vh, 40px);
+    padding-bottom: 36px;
   }
 
   .landing-block {
@@ -1597,8 +1675,17 @@ button.text-link {
     max-width: none;
   }
 
+  .landing-actions {
+    gap: var(--space-2) 20px;
+    margin-top: var(--space-4);
+  }
+
+  .landing-cta {
+    padding: 0 18px;
+  }
+
   .landing-form {
-    margin-top: clamp(32px, 8.5vh, 60px);
+    margin-top: clamp(28px, 5vh, 44px);
   }
 
   .landing-start {
