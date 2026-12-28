@@ -478,40 +478,55 @@ button.text-link {
 }
 
 .landing-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: var(--control-height);
-  padding: 0 22px;
+  gap: 14px;
+  height: 42px;
+  padding: 0 18px 0 20px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--accent);
   color: var(--white);
-  font-size: var(--text-ui);
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-  transition: opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep a comfortable touch target around the slimmer button */
+.landing-cta::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
 }
 
 .landing-cta-arrow {
   display: block;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
-.landing-cta:hover {
-  opacity: 0.88;
+@media (hover: hover) {
+  .landing-cta:hover .landing-cta-arrow {
+    transform: translateX(3px);
+  }
 }
 
 .landing-cta:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 1px solid var(--ink);
   outline-offset: 3px;
 }
 
 .landing-actions button.landing-learn {
   padding: 10px 0;
   color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .landing-access {
@@ -541,7 +556,7 @@ button.text-link {
 @media (prefers-reduced-motion: reduce) {
   .landing-access,
   .landing-access.is-open,
-  .landing-cta {
+  .landing-cta-arrow {
     transition: none;
   }
 }
@@ -1678,10 +1693,6 @@ button.text-link {
   .landing-actions {
     gap: var(--space-2) 20px;
     margin-top: var(--space-4);
-  }
-
-  .landing-cta {
-    padding: 0 18px;
   }
 
   .landing-form {
