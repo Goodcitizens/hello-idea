@@ -506,8 +506,23 @@ button.text-link {
   gap: 0;
   width: min(520px, 100%);
   max-width: 520px;
-  border-bottom: 1px solid var(--accent);
+  position: relative;
+  border-bottom: 1px solid transparent;
   padding-bottom: 6px;
+}
+
+/* 0.75px accent underline; scaling avoids browsers rounding sub-pixel borders up to 1px */
+.landing-pass-row--line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleY(0.75);
+  transform-origin: bottom;
+  pointer-events: none;
 }
 
 .landing-pass-input {
@@ -565,7 +580,7 @@ button.text-link {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   margin: 0 0 0 10px;
   padding: 0;
   border: 0;

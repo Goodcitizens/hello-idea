@@ -25,7 +25,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 - Intro: “In seconds get clarity on your idea and five simple steps to move it forward.”
 - “Learn more” underlined, ink, on its own line
 - “Got the notebook?” Heavy, ink
-- Password: **2px accent underline** (~440px) + stroked SVG arrow (not a boxed Go button)
+- Password: **0.75px accent underline** (~440px) + stroked SVG arrow flush with the underline’s right end (not a boxed Go button)
 - Hint in **system mono / hint mono / Greycliff as specified**, one single line: “Hint: Page 48. First word of the quote, beginning with K.”
 - “Don’t have the notebook?” underlined link only (no notebook icon)
 - Footer **stacked, left-aligned on all breakpoints**: accent tagline, then ink credit
