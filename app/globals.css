@@ -1584,14 +1584,26 @@ button.text-link {
 }
 
 
-/* Desktop header — match approved tight chrome; same left edge as content */
+/* Desktop chrome — generous margins; same left edge as content */
 @media (min-width: 721px) {
   :root {
-    --site-header-height: 72px;
+    --page-gutter: max(clamp(32px, 8vw, 160px), calc((100vw - 1600px) / 2));
+    --content-inset: var(--page-gutter);
+    --site-header-height: 92px;
+    --site-footer-height: 96px;
+    --headline-display: clamp(46px, min(7vw, 9vh), 104px);
+    --column-landing: min(32rem, 100%);
+    --landing-intro-size: clamp(18px, 1.4vw, 22px);
+    /* Approximate height of the closed homepage content */
+    --landing-hero-height: calc(var(--headline-display) * 3.2 + var(--landing-intro-size) * 3 + 7.5vh + 48px);
+  }
+
+  .site-wordmark {
+    font-size: 20px;
   }
 
   .site-header.bar {
-    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+    padding-top: calc(clamp(20px, 3vh, 32px) + env(safe-area-inset-top, 0px));
     padding-bottom: 12px;
     padding-left: var(--pad-content-left);
     padding-right: var(--pad-right);
@@ -1601,18 +1613,54 @@ button.text-link {
   .site-footer--stacked {
     padding-left: var(--pad-content-left);
     padding-right: var(--pad-right);
+    padding-bottom: calc(clamp(20px, 3.5vh, 36px) + env(safe-area-inset-bottom, 0px));
   }
+
+  /* Desktop homepage: bigger type and a balanced position */
 
   /* Fixed top offset so revealing the password section doesn't shift the headline */
   .landing-screen {
     justify-content: flex-start;
-    padding-top: clamp(16px, calc(50vh - 330px), 200px);
+    padding-top: max(
+      8px,
+      calc((100dvh - var(--site-header-height) - var(--site-footer-height) - var(--landing-hero-height)) * 0.42)
+    );
+    padding-bottom: var(--space-5);
   }
 
-  /* Let the headline extend past the 28rem column so its three lines stay intact */
+  /* Let the headline extend past the content column so its three lines stay intact */
   .landing-screen .landing-headline {
     width: max-content;
     max-width: calc(100vw - var(--pad-content-left) - var(--pad-right));
+    letter-spacing: -0.025em;
+  }
+
+  .landing-intro {
+    margin-top: clamp(20px, 3vh, 32px);
+    font-size: var(--landing-intro-size);
+  }
+
+  .landing-actions {
+    gap: var(--space-3) 28px;
+    margin-top: clamp(24px, 4.5vh, 48px);
+  }
+
+  .landing-cta {
+    height: 48px;
+    padding: 0 22px 0 24px;
+    font-size: 16px;
+  }
+
+  .landing-actions button.landing-learn {
+    font-size: 16px;
+  }
+
+  .landing-access {
+    scroll-margin-bottom: 110px;
+  }
+
+  .landing-form {
+    margin-top: clamp(32px, 6vh, 56px);
   }
 
   .landing-screen .landing-start {
@@ -1808,18 +1856,6 @@ button.text-link {
   .landing-headline-line-mid,
   .landing-headline-line:nth-child(3) {
     white-space: normal;
-  }
-}
-
-@media (max-height: 700px) and (min-width: 721px) {
-  .landing-screen {
-    justify-content: flex-start;
-    padding-top: 8px;
-    padding-bottom: 20px;
-  }
-
-  .landing-form {
-    margin-top: 24px;
   }
 }
 

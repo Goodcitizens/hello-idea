@@ -345,25 +345,25 @@ ${s}`;
       return undefined;
     }
     let desktop = window.matchMedia("(min-width: 721px)").matches;
-    if (!desktop) {
-      let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let timer = window.setTimeout(() => {
-        accessRef.current?.scrollIntoView({
-          block: "nearest",
-          behavior: reduceMotion ? "auto" : "smooth"
-        });
-      }, reduceMotion ? 0 : 420);
-      return () => window.clearTimeout(timer);
-    }
-    let id = window.requestAnimationFrame(() => {
+    let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = window.setTimeout(() => {
+      accessRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: reduceMotion ? "auto" : "smooth"
+      });
+    }, reduceMotion ? 0 : 420);
+    let id = desktop ? window.requestAnimationFrame(() => {
       var n;
       if ((n = H.current) != null) {
         n.focus({
           preventScroll: true
         });
       }
-    });
-    return () => window.cancelAnimationFrame(id);
+    }) : 0;
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(id);
+    };
   }, [e, s, showAccess]);
 
   return <div className={`shell${Q ? " idea-loading-page" : ""}`}><header className="bar site-header"><div className={`nav-burger${q ? " is-open" : ""}`} ref={K}><button type="button" className="burger-btn" aria-label={q ? "Close menu" : "Menu"} aria-expanded={q} aria-haspopup="true" onClick={() => z(e => !e)}><span className="burger-icon burger-icon--two" aria-hidden="true"><span /><span /></span></button>{q ? <div className="nav-overlay" role="presentation" onClick={() => z(false)}><nav className="nav-menu" aria-label="Site" onClick={e => e.stopPropagation()}><ul>{[{
