@@ -1887,6 +1887,15 @@ button.text-link {
     white-space: normal;
   }
 
+  /* Tighten tracking just enough for the Perspective parenthetical (34 characters) to fit on one line */
+  .tool h2 span {
+    letter-spacing: clamp(
+      -1.3px,
+      calc((100vw - var(--pad-content-left) - var(--pad-right) - 104px) / 34 - 0.6em),
+      0px
+    );
+  }
+
   .split {
     grid-template-columns: 1fr;
     row-gap: var(--space-5);
