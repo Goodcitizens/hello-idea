@@ -709,7 +709,8 @@ button.text-link {
 .landing-submit-arrow-icon {
   display: block;
   width: 26px;
-  height: 16px;
+  height: auto;
+  aspect-ratio: 16.75 / 10;
 }
 
 .landing-submit-arrow:hover,
