@@ -947,12 +947,17 @@ button.text-link {
 
 .sheet .landing-headline {
   margin-top: var(--space-3);
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-synthesis: none;
   font-size: var(--headline-sheet);
   line-height: 1;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .sheet .landing-headline-line {
+  font-family: inherit;
+  font-weight: inherit;
   line-height: 1.08;
 }
 
