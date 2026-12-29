@@ -317,14 +317,16 @@ h1 {
   font-synthesis: weight;
 }
 
-.tedx-heavy,
-.weight-heavy {
-  font-family: var(--font-heavy);
-  font-weight: 800;
+strong,
+b,
+.tedx-bold,
+.weight-bold {
+  font-family: var(--font-bold);
+  font-weight: 700;
   font-synthesis: none;
 }
 
-.tedx-heavy {
+.tedx-bold {
   font-size: inherit;
   line-height: inherit;
 }
@@ -942,12 +944,6 @@ button.text-link {
   line-height: var(--text-body-lh);
 }
 
-.sheet p strong {
-  font-family: var(--font);
-  font-weight: bold;
-  font-synthesis: weight;
-}
-
 .sheet .landing-headline {
   margin-top: var(--space-3);
   font-family: var(--font-bold);
@@ -1424,6 +1420,10 @@ button.text-link {
 .banner,
 .banner strong {
   color: #ffffff;
+}
+
+.banner strong {
+  font-family: inherit;
 }
 
 .banner strong,
