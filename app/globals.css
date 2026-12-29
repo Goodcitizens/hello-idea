@@ -57,6 +57,7 @@
   --banner-bg: #f3ebe3;
   --placeholder: #a8988c;
   --radius: 7px;
+  --control-radius: 2px;
 
   /* Shared horizontal rail — every page content starts here */
   --content-inset: 28px;
@@ -353,7 +354,8 @@ h2 span {
 }
 
 .tool h2 span {
-  margin-left: 0.25em;
+  margin-left: 0.3em;
+  font-size: var(--text-body);
   color: var(--accent);
   font-family: var(--font);
   font-weight: 300;
@@ -499,7 +501,7 @@ button.text-link {
   height: 42px;
   padding: 0 18px 0 20px;
   border: 0;
-  border-radius: 2px;
+  border-radius: var(--control-radius);
   background: var(--accent);
   color: var(--white);
   font-size: 15px;
@@ -1175,7 +1177,9 @@ button.text-link {
 
 .split .pair > h2 {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
 }
 
 .field,
@@ -1189,7 +1193,7 @@ button.text-link {
   max-height: 148px;
   overflow: visible;
   border: 1px solid var(--red);
-  border-radius: var(--radius);
+  border-radius: var(--control-radius);
   background: var(--white);
 }
 
@@ -1244,7 +1248,7 @@ button.text-link {
   field-sizing: fixed;
   padding: 14px 22px 14px 14px;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--control-radius);
   outline: none;
   resize: none;
   background: transparent;
