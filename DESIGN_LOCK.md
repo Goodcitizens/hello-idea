@@ -12,7 +12,7 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--ink` | `#675446` | Body text, links, burger, hint |
 | `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
-| `--font-bold` | Greycliff CF Bold | Homepage headline, wordmark, footer tagline |
+| `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline |
 | `--font-heavy` | Greycliff CF Heavy | “Got the notebook?” |
 | `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
@@ -23,6 +23,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 - `hello idea.` wordmark (Bold, accent), top left, aligned with the headline
 - Two-line burger (ink), top right, icon flush with the right content edge
 - Headline, accent, **Greycliff CF Bold (700)** using the real Bold font file (`--font-bold`), with even line spacing (line-height 1.06), display size (`--headline-display` ~46–104px desktop, scaled to the viewport, width-fitted up to 44px mobile)
+- The same headline on the Learn more page is also accent and **Greycliff CF Bold (700)**
 - On phones, “them.” wraps onto its own fourth line; on wider screens the headline stays on three lines
 - Intro: “Get clarity on your idea and four simple steps to move it forward.”
 - Actions side by side: “Start here →” (solid accent button, white text, minimal corners, no shadow) and “Learn more” (underlined, ink)
