@@ -84,6 +84,7 @@
   /* Fit the two-line What? headline within the page width */
   --headline-sheet: min(40px, (100vw - var(--pad-content-left) - var(--pad-right)) / 15.6);
   --headline-section: 20px;
+  --wordmark-size: 18px;
 
   /* Controls + rhythm */
   --control-height: 48px;
@@ -229,7 +230,7 @@ a {
   font-family: var(--font-bold);
   font-weight: 700;
   font-synthesis: none;
-  font-size: 18px;
+  font-size: var(--wordmark-size);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -345,6 +346,10 @@ h2 {
   font-family: var(--font-bold);
   font-weight: 700;
   font-synthesis: none;
+}
+
+.tool h2.ppp-heading {
+  font-size: var(--wordmark-size);
 }
 
 .tool h2 span,
@@ -1767,16 +1772,13 @@ button.text-link {
     --page-gutter: max(clamp(32px, 8vw, 160px), calc((100vw - 1600px) / 2));
     --content-inset: var(--page-gutter);
     --site-header-height: 92px;
+    --wordmark-size: 20px;
     --site-footer-height: 96px;
     --headline-display: clamp(46px, min(7vw, 9vh), 104px);
     --column-landing: min(32rem, 100%);
     --landing-intro-size: clamp(18px, 1.4vw, 22px);
     /* Approximate height of the closed homepage content */
     --landing-hero-height: calc(var(--headline-display) * 3.2 + var(--landing-intro-size) * 3 + 7.5vh + 48px);
-  }
-
-  .site-wordmark {
-    font-size: 20px;
   }
 
   .site-header.bar {
