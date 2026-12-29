@@ -39,8 +39,18 @@ function NotebookIcon() {
   return <svg className="book" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 79.48 36.26" aria-hidden="true"><path fill="currentColor" d="M79.41,32.42l-2.04-2.96c.11-.03.21-.1.26-.21.06-.14.04-.3-.06-.42l-1.96-2.29c.27.03.55.06.8.09.16.02.32-.06.4-.2s.06-.32-.04-.45l-4.71-5.91c.32-.03.64-.07.96-.09.16-.01.3-.12.35-.27.05-.15.01-.32-.11-.43-2.57-2.38-9.41-10.1-9.48-10.18-.07-.08-.16-.12-.27-.13-7.95-.73-20.3,9.48-23.36,16.03-.73-6.03-2.79-11.38-4.49-14.93-2.36-4.93-4.88-8.3-6.33-9.46-.17-.13-.41-.11-.55.05-.6.68-4.66,5.71-6.61,9.36-2.24-.84-4.27-1.21-6.02-1.05-.1,0-.2.06-.27.13-.07.08-6.91,7.8-9.48,10.18-.12.11-.16.27-.11.43.05.15.19.25.35.27.32.03.64.07.96.09l-4.71,5.91c-.1.13-.12.3-.04.45.08.14.24.22.4.2.25-.03.54-.06.8-.09l-1.96,2.29c-.1.12-.12.28-.06.42.05.11.15.18.26.21l-2.04,2.96c-.09.12-.09.29-.02.42s.21.21.36.21c.32,0,.65-.02.98-.03L.06,35.57c-.08.13-.07.29,0,.42.08.13.23.2.38.18,11.72-1.14,23.57-1.39,36.22-.75,1.09.55,2.17.83,3.25.83s2.14-.27,3.2-.82l35.57.45c.15,0,.27-.07.35-.2.07-.12.08-.27.01-.4l-1.23-2.29c.42.01.84.03,1.27.04.15,0,.29-.08.36-.21.07-.13.06-.29-.02-.42h0ZM75.54,25.72c-6.48-.68-17.43-1.05-27.34,2.25,6.61-4.25,14.27-6.87,22.91-7.82l4.43,5.56h0ZM49.25,15.83c5.13-4.08,10.36-6.34,14.04-6.09.84.95,6.05,6.8,8.79,9.5-.26.02-.52.06-.78.09-.05,0-.09,0-.14.02-10.04,1.08-18.8,4.38-26.14,9.84-.02.01-.03.02-.04.04-1.64,1.23-3.22,2.56-4.73,4.01l.08-5.52v-.89c.65-2.85,4.22-7.26,8.91-10.99h0ZM29.13,1.48c2.97,2.73,9.55,13.75,10.41,25.31l-.08,5.9c-5.4-9.79-10.12-18.23-17.23-20.94,1.25-3.17,5.66-8.77,6.9-10.27h0ZM16.4,9.74c1.57-.11,3.39.23,5.42.98-.19.4-.36.79-.48,1.13-.07.21.04.43.25.51,6.81,2.36,11.44,10.36,16.65,19.77-1.14-1.03-2.32-2.01-3.54-2.92-.01-.01-.03-.02-.04-.03-7.34-5.47-16.1-8.77-26.15-9.85-.04-.01-.09-.02-.13-.02-.26-.03-.52-.06-.78-.09,2.73-2.7,7.95-8.55,8.79-9.5h0ZM8.57,20.16c8.64.95,16.3,3.57,22.91,7.82-9.91-3.3-20.86-2.93-27.34-2.25l4.43-5.56h0ZM1.15,35.3l1.38-2.32c2.72-.1,5.44-.3,8.08-.51,8.78-.68,17.1-1.32,24.34,2.08-11.75-.52-22.85-.29-33.81.75h0ZM78.01,35.07l-33.5-.42c7.29-3.51,15.69-2.86,24.56-2.18,2.56.2,5.18.4,7.82.5l1.13,2.09h0ZM69.13,31.68c-9.56-.74-18.59-1.44-26.41,3.01-.05.03-.09.06-.12.11-1.87.92-3.71.89-5.64-.11-7.82-4.44-16.84-3.74-26.4-3-3,.23-6.1.47-9.18.54l1.88-2.73c2.57.04,5.22-.1,8.01-.25,9.34-.52,18.99-1.06,26.65,5.48.07.06.17.1.26.1.11,0,.23-.05.3-.14.14-.17.12-.42-.04-.57-7.91-6.75-17.73-6.2-27.22-5.67-2.77.16-5.41.3-7.95.26l1.96-2.29c7.19-.67,18.95-.83,28.94,3.41,1.89,1.41,3.69,2.96,5.38,4.65.02.02.04.03.06.04.02.01.03.02.05.03,0,0,.01,0,.02.01,0,0,0,0,0,0,.05.02.1.03.15.03h0c.05,0,.1,0,.15-.03,0,0,.02-.01.02-.02s.01,0,.02,0c.02,0,.03-.02.04-.04s.04-.02.05-.03c1.7-1.7,3.49-3.25,5.38-4.65,9.99-4.24,21.75-4.08,28.94-3.41l1.96,2.29c-2.54.04-5.18-.11-7.95-.26-9.49-.53-19.31-1.07-27.22,5.67-.17.14-.19.4-.04.57.08.09.19.14.3.14.09,0,.18-.03.26-.1,7.66-6.54,17.32-6,26.65-5.48,2.79.16,5.44.29,8.01.25l1.88,2.73c-3.07-.07-6.17-.31-9.18-.54h0Z" /></svg>;
 }
 let boxHeadlines = new Set(["The idea", "Who is it for?", "What makes it different?", "Why it matters", "New Ways to Look at This"]);
+let boxHeadlinePrefix = "24:1 means this:";
 function isBoxHeadline(line) {
   return boxHeadlines.has(line.trim().replace(/:$/, ""));
+}
+function renderBoxLine(line, inlinePrefix) {
+  if (isBoxHeadline(line)) {
+    return <span className="weight-bold">{line}</span>;
+  }
+  if (inlinePrefix && line.startsWith(boxHeadlinePrefix)) {
+    return <Fragment><span className="weight-bold">{boxHeadlinePrefix}</span>{line.slice(boxHeadlinePrefix.length)}</Fragment>;
+  }
+  return line;
 }
 function ScrollBox(e) {
   let {
@@ -58,7 +68,10 @@ function ScrollBox(e) {
   } = e;
   let mirror = useRef(null);
   let lines = headlines ? String(n ?? "").split("\n") : [];
-  let styled = lines.some(isBoxHeadline);
+  let inlinePrefix = Boolean(l && !d);
+  let styled = lines.some(line => isBoxHeadline(line) || (inlinePrefix && line.startsWith(boxHeadlinePrefix)));
+  let staticText = styled && inlinePrefix;
+  let styledLines = styled ? lines.map((line, index) => <Fragment key={index}>{index ? "\n" : null}{renderBoxLine(line, inlinePrefix)}</Fragment>) : null;
   let u = useRef(null);
   let p = d || u;
   let [x, m] = useState(false);
@@ -112,12 +125,12 @@ function ScrollBox(e) {
   }({
     tall: r,
     size: o
-  }), c ? "loading" : "", accessory ? "has-accessory" : "", styled ? "has-headlines" : ""].filter(Boolean).join(" ");
+  }), c ? "loading" : "", accessory ? "has-accessory" : "", styled && !staticText ? "has-headlines" : ""].filter(Boolean).join(" ");
   return <div className={f} onClick={accessory ? event => {
     if (event.target === event.currentTarget) {
       p.current?.focus({ preventScroll: true });
     }
-  } : undefined}>{styled ? <div ref={mirror} className="scroll-input scroll-mirror" aria-hidden="true">{lines.map((line, index) => <Fragment key={index}>{index ? "\n" : null}{isBoxHeadline(line) ? <span className="weight-bold">{line}</span> : line}</Fragment>)}{"\n"}</div> : null}<textarea ref={p} className="scroll-input" value={n} readOnly={l} placeholder={i} onChange={s} onKeyDown={h} onScroll={w} />{x ? <Fragment><div className="scroll-thumb" style={{
+  } : undefined}>{staticText ? <div ref={p} className="scroll-input scroll-static" tabIndex={0} onScroll={w}>{styledLines}</div> : <Fragment>{styled ? <div ref={mirror} className="scroll-input scroll-mirror" aria-hidden="true">{styledLines}{"\n"}</div> : null}<textarea ref={p} className="scroll-input" value={n} readOnly={l} placeholder={i} onChange={s} onKeyDown={h} onScroll={w} /></Fragment>}{x ? <Fragment><div className="scroll-thumb" style={{
         top: g
       }} onPointerDown={function (e) {
         let n = p.current;
@@ -569,5 +582,5 @@ ${s}`;
                   });
                 }
               });
-            }}>Edit</button> : null}{W ? <div className="idea-loading" role="status" aria-live="polite"><LoadingCircle /><span className="loading-label">Thinking</span></div> : null}</div></div></section>{R ? <p className="status">{R}</p> : null}{B ? <Fragment><div className="split"><section className="pair"><div className="section-heading"><h2>Purpose<span>(Why you’re doing it)</span></h2><CopyButton text={k} /></div><ScrollBox headlines={true} tall={true} readOnly={true} value={k} /></section><section className="pair"><h2>Progress<span>(Every small step counts)</span></h2><ScrollBox tall={true} readOnly={true} value={S} /></section></div><p className="banner">Nothing is saved. Before closing or refreshing, copy your words or write them in your notebook.</p><section className="block"><h2>Perspective<span>(See your problem with fresh eyes)</span></h2><div className="field"><ScrollBox headlines={true} value={E} placeholder="Stuck? Copy and paste the words from your Idea and Purpose boxes here, then describe your problem. We’ll help you see it with fresh eyes." onChange={e => T(e.target.value)} /><div className="actions"><button type="button" className="landing-cta idea-go" disabled={O} onClick={U}>{O ? "…" : "Go"}<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div></div></section></Fragment> : null}</Layout>}<footer className="bar site-footer site-footer--stacked"><p className="footer-tagline">For ideas that didn’t exist yesterday.</p><p className="footer-credit">Good Citizens © 2026</p></footer></div>;
+            }}>Edit</button> : null}{W ? <div className="idea-loading" role="status" aria-live="polite"><LoadingCircle /><span className="loading-label">Thinking</span></div> : null}</div></div></section>{R ? <p className="status">{R}</p> : null}{B ? <Fragment><div className="split"><section className="pair"><div className="section-heading"><h2>Purpose<span>(Why you’re doing it)</span></h2><CopyButton text={k} /></div><ScrollBox headlines={true} tall={true} readOnly={true} value={k} /></section><section className="pair"><h2>Progress<span>(Every small step counts)</span></h2><ScrollBox headlines={true} tall={true} readOnly={true} value={S} /></section></div><p className="banner">Nothing is saved. Before closing or refreshing, copy your words or write them in your notebook.</p><section className="block"><h2>Perspective<span>(See your problem with fresh eyes)</span></h2><div className="field"><ScrollBox headlines={true} value={E} placeholder="Stuck? Copy and paste the words from your Idea and Purpose boxes here, then describe your problem. We’ll help you see it with fresh eyes." onChange={e => T(e.target.value)} /><div className="actions"><button type="button" className="landing-cta idea-go" disabled={O} onClick={U}>{O ? "…" : "Go"}<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div></div></section></Fragment> : null}</Layout>}<footer className="bar site-footer site-footer--stacked"><p className="footer-tagline">For ideas that didn’t exist yesterday.</p><p className="footer-credit">Good Citizens © 2026</p></footer></div>;
 }
