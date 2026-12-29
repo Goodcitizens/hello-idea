@@ -1013,35 +1013,72 @@ button.text-link {
 .close {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 10px;
   min-height: 44px;
   background: none;
   border: 0;
   padding: 0;
   color: var(--ink);
   font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.close span {
+.close-icon {
   display: inline-grid;
   place-items: center;
-  box-sizing: border-box;
-  width: 25px;
-  height: 25px;
-  border: 1px solid var(--red);
+  flex: none;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 400;
-  font-size: 12px;
-  line-height: 1;
+  background: rgba(255, 92, 40, 0.13);
+  color: var(--accent);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.close:focus-visible span,
-.close:hover span {
-  background: var(--red);
-  color: #fff;
+.close-icon svg {
+  display: block;
+  overflow: visible;
+  transition: transform 0.25s ease;
+}
+
+.close:active .close-icon,
+.close:focus-visible .close-icon {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.close:active .close-icon {
+  transform: scale(0.94);
+}
+
+.close:focus-visible {
+  outline: none;
+}
+
+.close:focus-visible .close-icon {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .close:hover .close-icon {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .close:hover .close-icon svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-icon,
+  .close-icon svg {
+    transition: none;
+  }
 }
 
 /* ——— AI Idea Helper / tool ——— */
