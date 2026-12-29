@@ -12,8 +12,7 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--ink` | `#675446` | Body text, links, burger, hint |
 | `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
-| `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline, bold words within body text |
-| `--font-heavy` | Greycliff CF Heavy | “Got the notebook?” |
+| `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline, bold words within body text, “Got the notebook?”, tool page headings |
 | `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
 Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
@@ -28,7 +27,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 - Intro: “Get clarity on your idea and four simple steps to move it forward.”
 - Actions side by side: “Start here →” (solid accent button, white text, minimal corners, no shadow) and “Learn more” (underlined, ink)
 - “Start here” reveals the notebook section inline beneath the actions:
-- “Got the notebook?” Heavy, ink
+- “Got the notebook?” Bold, ink
 - Password: **0.75px accent underline** (~440px) + stroked SVG arrow flush with the underline’s right end (not a boxed Go button)
 - Hint in **system mono / hint mono / Greycliff as specified**, one single line: “Hint: Page 48. First word of the quote, beginning with K.”
 - “Don’t have the notebook?” underlined link only (no notebook icon)
@@ -48,6 +47,6 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
 ## Tool page (after login)
 
-- **Your idea / Purpose / Progress / Perspective** — Greycliff Heavy, brown (`--ink`)
+- **Your idea / Purpose / Progress / Perspective** — Greycliff Bold, brown (`--ink`)
 - Parentheticals — Greycliff Light (300), bright orange (`--accent`)
 - Save-warning banner — solid brown (`--ink`) background, white type
