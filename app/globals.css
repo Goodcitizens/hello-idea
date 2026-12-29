@@ -233,6 +233,14 @@ a {
   letter-spacing: -0.02em;
   color: var(--accent);
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-wordmark:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .site-header .burger-btn {

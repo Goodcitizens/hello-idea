@@ -159,6 +159,20 @@ export default function PPPClient() {
       sessionStorage.setItem(l, e);
     } catch (e) {}
   }
+  function goHome(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    X();
+    z(false);
+    o(null);
+    setShowAccess(false);
+    x("");
+    g("");
+    Y("password");
+    window.scrollTo(0, 0);
+  }
   function X() {
     var e;
     if ((e = _.current) != null) {
@@ -321,7 +335,7 @@ ${s}`;
     }
   }, [q]);
   useEffect(() => () => X(), []);
-  let Q = W || O;
+  let Q = (W || O) && e === "tool";
   
 
   useEffect(() => {
@@ -369,7 +383,7 @@ ${s}`;
     };
   }, [e, s, showAccess]);
 
-  return <div className={`shell${Q ? " idea-loading-page" : ""}`}><header className="bar site-header"><p className="site-wordmark" aria-label="hello idea.">hello idea.</p><div className={`nav-burger${q ? " is-open" : ""}`} ref={K}><button type="button" className="burger-btn" aria-label={q ? "Close menu" : "Menu"} aria-expanded={q} aria-haspopup="true" onClick={() => z(e => !e)}><span className="burger-icon burger-icon--two" aria-hidden="true"><span /><span /></span></button>{q ? <div className="nav-overlay" role="presentation" onClick={() => z(false)}><nav className="nav-menu" aria-label="Site" onClick={e => e.stopPropagation()}><ul>{[{
+  return <div className={`shell${Q ? " idea-loading-page" : ""}`}><header className="bar site-header"><a className="site-wordmark" href="/" aria-label="hello idea. home" onClick={goHome}>hello idea.</a><div className={`nav-burger${q ? " is-open" : ""}`} ref={K}><button type="button" className="burger-btn" aria-label={q ? "Close menu" : "Menu"} aria-expanded={q} aria-haspopup="true" onClick={() => z(e => !e)}><span className="burger-icon burger-icon--two" aria-hidden="true"><span /><span /></span></button>{q ? <div className="nav-overlay" role="presentation" onClick={() => z(false)}><nav className="nav-menu" aria-label="Site" onClick={e => e.stopPropagation()}><ul>{[{
                 key: "what",
                 label: "What?"
               }, {
