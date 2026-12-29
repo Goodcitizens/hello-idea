@@ -947,12 +947,17 @@ button.text-link {
 
 .sheet .landing-headline {
   margin-top: var(--space-3);
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-synthesis: none;
   font-size: var(--headline-sheet);
   line-height: 1;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .sheet .landing-headline-line {
+  font-family: inherit;
+  font-weight: inherit;
   line-height: 1.08;
 }
 
@@ -1690,7 +1695,8 @@ button.text-link {
     --content-inset: 24px;
     /* Size to the available width on mobile */
     --headline-display: clamp(24px, (100vw - 48px) * 0.1, 44px);
-    --headline-sheet: var(--headline-display);
+    /* Keep the Bold Learn more headline on three lines within the content width */
+    --headline-sheet: clamp(24px, (100vw - 48px) * 0.098, 44px);
     --column: 100%;
     --column-landing: 100%;
     --column-tool: 100%;
@@ -1870,6 +1876,7 @@ button.text-link {
     --page-gutter: 20px;
     --content-inset: 20px;
     --headline-display: clamp(24px, (100vw - 40px) * 0.1, 44px);
+    --headline-sheet: clamp(24px, (100vw - 40px) * 0.098, 44px);
   }
 
   .landing-headline-line:first-child,
