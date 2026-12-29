@@ -1273,8 +1273,14 @@ button.text-link {
   pointer-events: none;
 }
 
-.scroll-mirror .weight-bold {
+.scroll-mirror .weight-bold,
+.scroll-static .weight-bold {
   line-height: 0;
+}
+
+.scroll-static {
+  overflow-wrap: break-word;
+  cursor: default;
 }
 
 .scrollbox.has-headlines textarea.scroll-input {
