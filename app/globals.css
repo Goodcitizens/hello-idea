@@ -28,6 +28,15 @@
 }
 
 @font-face {
+  font-family: Greycliff CF Bold;
+  src: url(/fonts/GreycliffCF-Bold.woff2) format("woff2"),
+    url(/fonts/GreycliffCF-Bold.woff) format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: Greycliff CF Heavy;
   src: url(/fonts/GreycliffCF-Heavy.woff2) format("woff2");
   font-weight: 800;
@@ -71,6 +80,7 @@
 
   /* Type scale */
   --font: Greycliff CF, Greycliffe, sans-serif;
+  --font-bold: Greycliff CF Bold, Greycliff CF, Greycliffe, sans-serif;
   --font-heavy: Greycliff CF Heavy, Greycliff CF, Greycliffe, sans-serif;
   --font-typewriter: ui-monospace, Menlo, Monaco, "SF Mono", "Courier Prime", "Courier New", monospace;
   --text-body: 16px;
@@ -442,8 +452,8 @@ button.text-link {
 }
 
 .landing-screen .landing-headline {
-  font-family: var(--font);
-  font-weight: 400;
+  font-family: var(--font-bold);
+  font-weight: 700;
   font-synthesis: none;
 }
 
