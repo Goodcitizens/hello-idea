@@ -12,7 +12,7 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--ink` | `#675446` | Body text, links, burger, hint |
 | `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
-| `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline |
+| `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline, bold words within body text |
 | `--font-heavy` | Greycliff CF Heavy | “Got the notebook?” |
 | `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
