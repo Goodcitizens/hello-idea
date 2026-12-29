@@ -232,8 +232,8 @@ a {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  font-family: var(--font-heavy);
-  font-weight: 800;
+  font-family: var(--font-bold);
+  font-weight: 700;
   font-synthesis: none;
   font-size: 18px;
   line-height: 1;
@@ -259,6 +259,9 @@ a {
 }
 
 .footer-tagline {
+  font-family: var(--font-bold);
+  font-weight: 700;
+  font-synthesis: none;
   text-align: left;
   min-width: 0;
 }

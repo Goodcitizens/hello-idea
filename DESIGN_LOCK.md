@@ -12,7 +12,8 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--ink` | `#675446` | Body text, links, burger, hint |
 | `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
-| `--font-heavy` | Greycliff CF Heavy | Wordmark, “Got the notebook?” |
+| `--font-bold` | Greycliff CF Bold | Homepage headline, wordmark, footer tagline |
+| `--font-heavy` | Greycliff CF Heavy | “Got the notebook?” |
 | `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
 
 Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
@@ -20,7 +21,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 ## Landing structure (locked)
 
 - Two-line burger (ink), top left
-- `hello idea.` wordmark (Heavy, accent), top right
+- `hello idea.` wordmark (Bold, accent), top right
 - Headline, accent, **Greycliff CF Bold (700)** using the real Bold font file (`--font-bold`), with even line spacing (line-height 1.06), display size (`--headline-display` ~46–104px desktop, scaled to the viewport, width-fitted up to 44px mobile)
 - On phones, “them.” wraps onto its own fourth line; on wider screens the headline stays on three lines
 - Intro: “Get clarity on your idea and four simple steps to move it forward.”
@@ -30,7 +31,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 - Password: **0.75px accent underline** (~440px) + stroked SVG arrow flush with the underline’s right end (not a boxed Go button)
 - Hint in **system mono / hint mono / Greycliff as specified**, one single line: “Hint: Page 48. First word of the quote, beginning with K.”
 - “Don’t have the notebook?” underlined link only (no notebook icon)
-- Footer **stacked, left-aligned on all breakpoints**: accent tagline, then ink credit
+- Footer **stacked, left-aligned on all breakpoints**: accent tagline (Bold), then ink credit (Regular)
 
 ## Layout rules (locked)
 
