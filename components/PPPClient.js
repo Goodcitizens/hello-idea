@@ -293,6 +293,8 @@ ${s}`;
       });
       let n = await e.json();
       if (e.ok && n.ok) {
+        // Dismiss the mobile keyboard before the password field is removed.
+        H.current?.blur();
         Y("tool");
         return;
       }
@@ -356,6 +358,34 @@ ${s}`;
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   }, [e, s]);
+
+  useLayoutEffect(() => {
+    if (e !== "tool") {
+      return undefined;
+    }
+    // iOS Safari can keep the scroll offset from the password field and
+    // reapply it while the keyboard closes, so hold the top briefly.
+    let scrollTop = () => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    let viewport = window.visualViewport;
+    let userEvents = ["touchstart", "pointerdown", "wheel", "keydown"];
+    scrollTop();
+    let frame = window.requestAnimationFrame(scrollTop);
+    let timers = [100, 300, 600].map(ms => window.setTimeout(scrollTop, ms));
+    timers.push(window.setTimeout(release, 1000));
+    viewport?.addEventListener("resize", scrollTop);
+    userEvents.forEach(type => window.addEventListener(type, release, { passive: true }));
+    function release() {
+      window.cancelAnimationFrame(frame);
+      timers.forEach(id => window.clearTimeout(id));
+      viewport?.removeEventListener("resize", scrollTop);
+      userEvents.forEach(type => window.removeEventListener(type, release));
+    }
+    return release;
+  }, [e]);
 
   useEffect(() => {
     if (!showAccess || e !== "password" || s) {
