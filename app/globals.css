@@ -1260,6 +1260,35 @@ button.text-link {
   scrollbar-width: none;
 }
 
+.scrollbox.has-headlines .scroll-input {
+  position: relative;
+  overflow-wrap: break-word;
+}
+
+.scrollbox.has-headlines .scroll-mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-mirror .weight-bold {
+  line-height: 0;
+}
+
+.scrollbox.has-headlines textarea.scroll-input {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--ink);
+}
+
+.scrollbox.has-headlines textarea.scroll-input::selection {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: rgba(255, 92, 40, 0.2);
+}
+
 .scroll-input::-webkit-scrollbar {
   width: 0;
   height: 0;
