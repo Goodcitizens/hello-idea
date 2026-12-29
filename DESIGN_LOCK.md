@@ -20,8 +20,8 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
 ## Landing structure (locked)
 
-- Two-line burger (ink), top left
-- `hello idea.` wordmark (Bold, accent), top right
+- `hello idea.` wordmark (Bold, accent), top left, aligned with the headline
+- Two-line burger (ink), top right, icon flush with the right content edge
 - Headline, accent, **Greycliff CF Bold (700)** using the real Bold font file (`--font-bold`), with even line spacing (line-height 1.06), display size (`--headline-display` ~46–104px desktop, scaled to the viewport, width-fitted up to 44px mobile)
 - On phones, “them.” wraps onto its own fourth line; on wider screens the headline stays on three lines
 - Intro: “Get clarity on your idea and four simple steps to move it forward.”
@@ -35,7 +35,7 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
 ## Layout rules (locked)
 
-- One shared left edge for burger, content, and footer (`--content-inset` / `--pad-content-left`)
+- One shared left edge for wordmark, content, and footer (`--content-inset` / `--pad-content-left`)
 - Footer must stay `align-items: flex-start` + `text-align: left` on mobile and desktop
 - Do not invent a second right-aligned footer for mobile
 
