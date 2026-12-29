@@ -354,11 +354,12 @@ h2 span {
 }
 
 .tool h2 span {
-  margin-left: 0.3em;
-  font-size: var(--text-body);
+  margin-left: 0.4em;
+  font-size: 13px;
   color: var(--accent);
-  font-family: var(--font);
-  font-weight: 300;
+  font-family: var(--font-typewriter);
+  font-weight: 400;
+  letter-spacing: 0;
   font-synthesis: none;
 }
 
@@ -1168,6 +1169,15 @@ button.text-link {
 .split .pair {
   margin: 0;
   min-width: 0;
+}
+
+@media (min-width: 721px) {
+  .split .pair {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .split .pair .section-heading,

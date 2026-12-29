@@ -13,7 +13,7 @@ This file is the source of truth. Small tweak requests (spacing, one line of cop
 | `--accent` | `#FF5C28` | Headline, wordmark, CTA underline/arrow, footer tagline |
 | `--font` | Greycliff CF | UI + body |
 | `--font-bold` | Greycliff CF Bold | Homepage and Learn more headlines, wordmark, footer tagline, bold words within body text, “Got the notebook?”, tool page headings |
-| `--font-typewriter` | hint mono / Greycliff as specified | Password hint only — clean slab mono matching approved landing |
+| `--font-typewriter` | hint mono / Greycliff as specified | Password hint and the bracketed words after Purpose, Progress and Perspective — clean slab mono matching approved landing |
 
 Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 
@@ -48,5 +48,5 @@ Never return to pink-on-white (`#FF5C28` on `#fbfbfb`) for the public site.
 ## Tool page (after login)
 
 - **Your idea / Purpose / Progress / Perspective** — Greycliff Bold, brown (`--ink`)
-- Parentheticals — Greycliff Light (300), bright orange (`--accent`)
+- Parentheticals — same font as the password hint (`--font-typewriter`), bright orange (`--accent`)
 - Save-warning banner — solid brown (`--ink`) background, white type
