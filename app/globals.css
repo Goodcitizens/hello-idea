@@ -2123,10 +2123,3 @@ button.text-link {
     font-size: 34px;
   }
 }
-
-.sheet .ppp-break {
-  margin-top: 0;
-  margin-bottom: 0;
-  height: 1em;
-  visibility: hidden;
-}
