@@ -80,7 +80,8 @@
   --text-ui: 16px;
   --text-footer: clamp(9.5px, 0.12rem + 2.35vw, 13px);
   --headline-display: clamp(46px, 4.6vw, 56px);
-  --headline-sheet: clamp(46px, 4.6vw, 56px);
+  /* Fit the two-line What? headline within the page width */
+  --headline-sheet: min(40px, (100vw - var(--pad-content-left) - var(--pad-right)) / 15.6);
   --headline-section: 20px;
 
   /* Controls + rhythm */
@@ -951,6 +952,10 @@ button.text-link {
   line-height: 1.08;
 }
 
+.sheet-what .landing-headline .landing-headline-line {
+  white-space: nowrap;
+}
+
 .sheet .ppp-points {
   margin-top: var(--space-3);
 }
@@ -1689,8 +1694,6 @@ button.text-link {
     --content-inset: 24px;
     /* Size to the available width on mobile */
     --headline-display: clamp(24px, (100vw - 48px) * 0.1, 44px);
-    /* Keep the Bold Learn more headline on three lines within the content width */
-    --headline-sheet: clamp(24px, (100vw - 48px) * 0.098, 44px);
     --column: 100%;
     --column-landing: 100%;
     --column-tool: 100%;
@@ -1870,7 +1873,6 @@ button.text-link {
     --page-gutter: 20px;
     --content-inset: 20px;
     --headline-display: clamp(24px, (100vw - 40px) * 0.1, 44px);
-    --headline-sheet: clamp(24px, (100vw - 40px) * 0.098, 44px);
   }
 
   .landing-headline-line:first-child,
