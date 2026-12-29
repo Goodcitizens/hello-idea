@@ -193,6 +193,7 @@ a {
   justify-content: space-between;
   align-items: center;
   padding-top: env(safe-area-inset-top, 0);
+  padding-left: var(--pad-content-left);
   background: var(--page-bg);
 }
 
@@ -245,6 +246,8 @@ a {
 .site-header .burger-btn {
   height: 44px;
   width: 44px;
+  /* Keep the 44px tap target while the icon sits on the right content edge */
+  justify-content: flex-end;
   color: var(--ink);
 }
 
