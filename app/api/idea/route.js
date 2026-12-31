@@ -13,6 +13,37 @@ function getClient() {
   return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 }
 
+function countProgressSteps(progress) {
+  return String(progress || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => /^\d+[\.\)]\s+\S/.test(line)).length;
+}
+
+async function requestIdeaJson(client, prompt) {
+  const response = await client.responses.create({
+    model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
+    input: prompt,
+  });
+
+  const text = response.output_text?.trim();
+
+  if (!text) {
+    const error = new Error('No response text returned from OpenAI.');
+    error.status = 500;
+    throw error;
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    const error = new Error('OpenAI returned invalid JSON.');
+    error.status = 500;
+    error.raw = text;
+    throw error;
+  }
+}
+
 export async function POST(request) {
   try {
     const {
@@ -157,7 +188,9 @@ The 24:1 rule means focusing on only a few meaningful actions that create moment
 Do not generate long lists.
 Prioritise only the strongest next moves.
 
-Write 2 to 4 clear, specific next steps.
+Write exactly 4 clear, specific next steps.
+Always return four steps, numbered 1 to 4.
+Do not return 2 or 3 steps.
 
 Format rules:
 - Number each step starting from 1.
@@ -173,6 +206,7 @@ Example format:
 1. Visit two local venues that could host this
 2. Speak to three potential users and ask what would make them join
 3. Sketch a simple first version you could test quickly
+4. Share that sketch with one person and ask what they would change
 
 Before answering, quietly work out:
 - what this idea is really about
@@ -188,22 +222,19 @@ Extra detail or change:
 ${finalChange || 'none'}
 `;
 
-      const response = await client.responses.create({
-        model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
-        input: prompt,
-      });
-
-      const text = response.output_text?.trim();
-
-      if (!text) {
-        return jsonResponse({ error: 'No response text returned from OpenAI.' }, 500);
-      }
-
       let parsed;
       try {
-        parsed = JSON.parse(text);
-      } catch {
-        return jsonResponse({ error: 'OpenAI returned invalid JSON.', raw: text }, 500);
+        parsed = await requestIdeaJson(client, prompt);
+        if (countProgressSteps(parsed?.progress) !== 4) {
+          parsed = await requestIdeaJson(client, prompt);
+        }
+      } catch (error) {
+        return jsonResponse(
+          error.raw
+            ? { error: error.message, raw: error.raw }
+            : { error: error.message || 'Server error.' },
+          error.status || 500,
+        );
       }
 
       return jsonResponse(parsed);
