@@ -177,6 +177,15 @@ export default function PPPClient() {
   let [B, D] = useState(false);
   let Z = useRef(null);
   let _ = useRef(null);
+  let mediaRecorderRef = useRef(null);
+  let mediaStreamRef = useRef(null);
+  let audioChunksRef = useRef([]);
+  let recordTimerRef = useRef(null);
+  let shouldTranscribeRef = useRef(false);
+  let voiceBusyRef = useRef(false);
+  let voiceStartingRef = useRef(false);
+  let voiceMountedRef = useRef(true);
+  let [voiceBusy, setVoiceBusy] = useState(false);
   let [q, z] = useState(false);
   let K = useRef(null);
   let H = useRef(null);
@@ -202,15 +211,206 @@ export default function PPPClient() {
     Y("password");
     window.scrollTo(0, 0);
   }
+  function stopMediaTracks() {
+    let stream = mediaStreamRef.current;
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+    }
+    mediaStreamRef.current = null;
+  }
+  function clearRecordTimer() {
+    if (recordTimerRef.current) {
+      clearTimeout(recordTimerRef.current);
+      recordTimerRef.current = null;
+    }
+  }
+  function setBusy(next) {
+    voiceBusyRef.current = next;
+    setVoiceBusy(next);
+  }
+  function applyTranscript(text) {
+    let spoken = String(text || "").trim();
+    if (!spoken) {
+      return;
+    }
+    M(false);
+    let current = String(Z.current?.value || "").trim();
+    let next = current ? `${current} ${spoken}` : spoken;
+    y(next);
+    f(next);
+    requestAnimationFrame(() => {
+      Z.current?.focus({
+        preventScroll: true
+      });
+    });
+  }
+  function pickRecorderMime() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+      return "";
+    }
+    return ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/aac"].find(type => MediaRecorder.isTypeSupported(type)) || "";
+  }
+  function extensionForMime(type) {
+    let value = String(type || "").toLowerCase();
+    if (value.includes("mp4") || value.includes("m4a") || value.includes("aac")) {
+      return "mp4";
+    }
+    if (value.includes("ogg")) {
+      return "ogg";
+    }
+    if (value.includes("wav")) {
+      return "wav";
+    }
+    return "webm";
+  }
+  async function transcribeRecording(blob) {
+    if (!blob || blob.size < 256) {
+      F("No speech detected. Try again.");
+      return;
+    }
+    setBusy(true);
+    F("Turning speech into text…");
+    try {
+      let form = new FormData();
+      let type = blob.type || "audio/webm";
+      form.append("audio", blob, `idea.${extensionForMime(type)}`);
+      let response = await fetch("/api/transcribe", {
+        method: "POST",
+        body: form
+      });
+      let data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw Error(data?.error || "Voice typing failed. Try again.");
+      }
+      if (!voiceMountedRef.current) {
+        return;
+      }
+      F("");
+      applyTranscript(data?.text);
+    } catch (error) {
+      if (voiceMountedRef.current) {
+        F(error.message || "Voice typing failed. Try again.");
+      }
+    } finally {
+      if (voiceMountedRef.current) {
+        setBusy(false);
+      }
+    }
+  }
+  function finishRecording() {
+    let recorder = mediaRecorderRef.current;
+    let chunks = audioChunksRef.current.slice();
+    let type = recorder?.mimeType || chunks[0]?.type || "audio/webm";
+    mediaRecorderRef.current = null;
+    audioChunksRef.current = [];
+    stopMediaTracks();
+    G(false);
+    if (!shouldTranscribeRef.current) {
+      return;
+    }
+    shouldTranscribeRef.current = false;
+    transcribeRecording(new Blob(chunks, {
+      type
+    }));
+  }
   function X() {
+    shouldTranscribeRef.current = false;
+    clearRecordTimer();
+    let recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== "inactive") {
+      try {
+        recorder.stop();
+      } catch (e) {}
+    } else {
+      mediaRecorderRef.current = null;
+      audioChunksRef.current = [];
+      stopMediaTracks();
+    }
     var e;
     if ((e = _.current) != null) {
-      e.stop();
+      try {
+        e.stop();
+      } catch (e) {}
     }
     _.current = null;
     G(false);
   }
+  async function startVoice() {
+    if (voiceBusyRef.current || voiceStartingRef.current || mediaRecorderRef.current) {
+      return;
+    }
+    voiceStartingRef.current = true;
+    F("");
+    M(false);
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      voiceStartingRef.current = false;
+      F("Voice typing isn’t supported in this browser. Try Chrome or Safari.");
+      return;
+    }
+    try {
+      let stream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+      if (!voiceMountedRef.current) {
+        stream.getTracks().forEach(track => track.stop());
+        return;
+      }
+      mediaStreamRef.current = stream;
+      audioChunksRef.current = [];
+      shouldTranscribeRef.current = true;
+      let mimeType = pickRecorderMime();
+      let recorder = mimeType ? new MediaRecorder(stream, {
+        mimeType
+      }) : new MediaRecorder(stream);
+      recorder.ondataavailable = event => {
+        if (event.data && event.data.size > 0) {
+          audioChunksRef.current.push(event.data);
+        }
+      };
+      recorder.onerror = () => {
+        shouldTranscribeRef.current = false;
+        F("Voice typing failed. Try again.");
+        X();
+      };
+      recorder.onstop = () => finishRecording();
+      mediaRecorderRef.current = recorder;
+      recorder.start();
+      G(true);
+      recordTimerRef.current = setTimeout(() => {
+        if (mediaRecorderRef.current) {
+          stopVoice();
+        }
+      }, 60000);
+    } catch (error) {
+      stopMediaTracks();
+      G(false);
+      F(error?.name === "NotAllowedError" || error?.name === "SecurityError" ? "Microphone access was blocked. Allow the mic in your browser settings." : "Couldn’t start the microphone. Try again.");
+    } finally {
+      voiceStartingRef.current = false;
+    }
+  }
+  function stopVoice() {
+    shouldTranscribeRef.current = true;
+    clearRecordTimer();
+    let recorder = mediaRecorderRef.current;
+    if (recorder && recorder.state !== "inactive") {
+      try {
+        recorder.stop();
+      } catch (e) {
+        finishRecording();
+      }
+      return;
+    }
+    finishRecording();
+  }
   async function J() {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+      stopVoice();
+      return;
+    }
+    if (voiceBusyRef.current || voiceStartingRef.current) {
+      return;
+    }
     X();
     L(true);
     F("");
@@ -365,9 +565,15 @@ ${s}`;
       }
     }
   }, [q]);
-  useEffect(() => () => X(), []);
+  useEffect(() => {
+    voiceMountedRef.current = true;
+    return () => {
+      voiceMountedRef.current = false;
+      X();
+    };
+  }, []);
   let Q = (W || O) && e === "tool";
-  let canClear = Boolean(w || j || B || R || A || W);
+  let canClear = Boolean(w || j || B || R || A || W || voiceBusy);
   
 
   useEffect(() => {
@@ -476,69 +682,11 @@ ${s}`;
         }
       }}>Let’s get started<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button><NotebookIcon /><a className="text-link" href={i} target="_blank" rel="noopener noreferrer">Buy the notebook here</a></Layout> : null}{s === "who" ? <Layout as="article" variant="sheet" className="sheet sheet-who"><div className="sheet-top"><CloseButton onClick={() => o(null)} /></div><img className="who-portrait" src="/nik-robinson-orange.jpg" width={260} height={173} alt="Nik Robinson" /><p className="lead">I’m Nik Robinson, a dad and founder of Good Citizens Eyewear. I failed most subjects at school, live and work in Sydney, Australia, and am madly passionate about helping people with ideas.</p><p>With no prior experience, my two young kids and <span className="weight-bold">I failed 2,503 times</span> trying to turn a discarded plastic bottle into eyewear.</p><p>I know first-hand what happens when an idea gets out of control in the best possible way.</p><p>I also know how much it takes to keep going when everything seems to be failing.</p><p>Our little idea has put us in situations that have been <strong>equally terrifying and exciting</strong>.</p><p>A <span className="weight-bold">window at Selfridges in London</span> next to Prada, letters from a rather lovely man called <span className="weight-bold">Sir David Attenborough</span>, a rock star wearing our shades on stage (<span className="weight-bold">thanks, Robbie Williams</span>), meetings with world leaders, <span className="weight-bold">Forbes</span> in the US and the odd bit of front-page news.</p><p>I’ve stood on the <span className="tedx-bold">TED</span>x stage twice (forgot my lines both times) and somehow ended up sharing our thinking with teams at Tesla, Google and over 100 other companies.</p><p>Ironically, that thinking is now part of school and higher education curricula.</p><p><span className="weight-bold">But the best bit</span>? An army of Good Citizens around the world proudly wearing our glasses.</p><p>I’m fascinated by what ordinary people can achieve when they refuse to give up on an idea.</p><p>That’s why we built this site and its accompanying notebook. <span className="weight-bold">To help you with yours.</span></p><p><a className="text-link" href="https://www.nikrobinsonspeaking.com/" target="_blank" rel="noopener noreferrer">Book Nik & Harry to speak</a></p></Layout> : null}{s === "legal" ? <Layout as="article" variant="sheet" className="sheet sheet-legal"><div className="sheet-top"><CloseButton onClick={() => o(null)} /><p className="lead"><span className="weight-bold">What idea?</span></p></div><p>Your ideas are yours.</p><p>We don’t see them or save them. Refresh or close this page and your words disappear.</p><p>We’re not here to judge whether your idea is a goodie or a baddie. We’re simply here to help you think.</p><p>What you do with your idea is up to you, and so is the responsibility for what happens next.</p><p>This is your journey.</p></Layout> : null}{s ? null : e === "password" ? <Layout as="main" variant="landing" className="stage landing-screen"><div className="landing-block"><div className="landing-hero"><h1 className="landing-headline"><span className="landing-headline-line">Everyone has ideas.</span><span className="landing-headline-line landing-headline-line-mid">Not everyone knows</span><span className="landing-headline-line">what to do with them.</span></h1><p className="landing-intro landing-copy">Get clarity and four simple steps to get your idea going. <span className="weight-bold">Instantly.</span></p><div className="landing-actions"><button type="button" className="landing-cta" aria-expanded={showAccess} aria-controls="landing-access" onClick={() => setShowAccess(true)}>Start here<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button><button type="button" className="text-link landing-learn" onClick={() => o("what")}>Learn more</button></div></div><div id="landing-access" ref={accessRef} className={`landing-access${showAccess ? " is-open" : ""}`} inert={!showAccess}><div className="landing-access-inner"><form className="landing-form" onSubmit={V}><p className="landing-start">Got the notebook?</p><div className="landing-pass-row landing-pass-row--line"><input ref={H} type="password" className="landing-pass-input landing-pass-input--line" value={p} placeholder="Enter password" autoComplete="current-password" onChange={e => x(e.target.value)} /><button type="submit" className="landing-submit-arrow" aria-label="Continue"><svg className="landing-submit-arrow-icon" width="26" height="15.5" viewBox="0.375 0 16.75 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button></div><p className="hint landing-hint">Hint: Page 48. First word of the quote, beginning with K.</p>{m ? <p className="password-error">{m}</p> : null}<p className="landing-notebook landing-copy"><a className="text-link" href={i} target="_blank" rel="noopener noreferrer">Don’t have the notebook?</a></p></form></div></div></div></Layout> : <Layout as="main" variant="tool" className="stage tool"><section className="block"><div className="section-heading"><h2>Your idea</h2><CopyButton text={w || j} /></div><div className="field"><ScrollBox headlines={true} inputRef={Z} accessory={<button type="button" className={A ? "idea-mic listening" : "idea-mic"} onClick={function () {
               if (A) {
-                X();
+                stopVoice();
                 return;
               }
-              let e = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-              if (!e) {
-                F("Voice typing isn’t supported in this browser. Try Chrome or Safari.");
-                return;
-              }
-              F("");
-              M(false);
-              let n = new e();
-              n.lang = "en-AU";
-              n.continuous = true;
-              n.interimResults = false;
-              n.onresult = e => {
-                let n = "";
-                for (let s = e.resultIndex; s < e.results.length; s += 1) {
-                  if (e.results[s].isFinal) {
-                    n += e.results[s][0].transcript;
-                  }
-                }
-                (function (e) {
-                  var n;
-                  let s = String(e).trim();
-                  if (!s) {
-                    return;
-                  }
-                  M(false);
-                  let t = String(((n = Z.current) == null ? undefined : n.value) || "").trim();
-                  let a = t ? `${t} ${s}` : s;
-                  y(a);
-                  f(a);
-                  requestAnimationFrame(() => {
-                    var e;
-                    if ((e = Z.current) == null) {
-                      return undefined;
-                    } else {
-                      return e.focus({
-                        preventScroll: true
-                      });
-                    }
-                  });
-                })(n);
-              };
-              n.onerror = e => {
-                if (e.error !== "aborted" && e.error !== "no-speech") {
-                  F(e.error === "not-allowed" ? "Microphone access was blocked. Allow the mic in your browser settings." : "Voice typing failed. Try again.");
-                  X();
-                }
-              };
-              n.onend = () => {
-                _.current = null;
-                G(false);
-              };
-              try {
-                n.start();
-                _.current = n;
-                G(true);
-              } catch (e) {
-                F("Couldn’t start the microphone. Try again.");
-                X();
-              }
-            }} disabled={W} aria-label={A ? "Stop voice typing" : "Record idea by voice"} aria-pressed={A}><MicIcon /></button>} size={B ? "idea-expanded" : "compact"} loading={W} value={w || j} readOnly={P} placeholder="Type or click the microphone to describe your idea. Keep it simple." onChange={e => {
+              startVoice();
+            }} disabled={W || voiceBusy} aria-label={A ? "Stop voice typing" : voiceBusy ? "Turning speech into text" : "Record idea by voice"} aria-pressed={A}><MicIcon /></button>} size={B ? "idea-expanded" : "compact"} loading={W || voiceBusy} value={w || j} readOnly={P} placeholder="Type or click the microphone to describe your idea. Keep it simple." onChange={e => {
             let n = e.target.value;
             y(n);
             f(n);
@@ -547,7 +695,7 @@ ${s}`;
               e.preventDefault();
               J();
             }
-          }} /><div className="actions left idea-actions"><button type="button" className="landing-cta idea-go" disabled={W} onClick={J}>Go<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>{canClear ? <button type="button" className="text-link idea-link" onClick={function () {
+          }} /><div className="actions left idea-actions"><button type="button" className="landing-cta idea-go" disabled={W || A || voiceBusy} onClick={J}>Go<svg className="landing-cta-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5h15.5M12.5 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg></button>{canClear ? <button type="button" className="text-link idea-link" onClick={function () {
               X();
               y("");
               f("");
